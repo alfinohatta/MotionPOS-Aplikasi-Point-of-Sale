@@ -73,8 +73,12 @@ export async function handleSignIn(formData: FormData) {
 
   if (error) {
     console.error('Sign in error:', error.message);
-    // Pesan error umum untuk keamanan
-    return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
+    // Memberikan pesan error yang lebih spesifik
+    if (error.message.includes('Invalid login credentials')) {
+        return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
+    }
+    // Untuk semua error lain, tampilkan pesan aslinya
+    return { error: { message: `Gagal login: ${error.message}` } };
   }
 
   revalidatePath('/', 'layout');
