@@ -26,6 +26,10 @@ export default function HomeSection() {
     await new Promise(resolve => setTimeout(resolve, 500));
     setAnimation(animationName);
     setIsLoading(null);
+    toast({
+      title: 'Operation Triggered',
+      description: `The "${label}" animation has been played.`,
+    });
   };
 
   return (

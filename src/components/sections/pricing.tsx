@@ -12,7 +12,7 @@ const pricingTiers = [
     features: [
       "1 Register License",
       "Core POS Features",
-      "AI Character (Idle/Confirm)",
+      "Character (Idle/Confirm)",
       "Basic Reporting",
       "Community Support"
     ],
@@ -26,7 +26,7 @@ const pricingTiers = [
     features: [
       "Up to 3 Registers",
       "All Starter Features",
-      "Full AI Character Animations",
+      "Full Character Animations",
       "Advanced Reporting",
       "Email & Chat Support"
     ],

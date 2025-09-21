@@ -23,8 +23,8 @@ const faqs = [
     answer: "We don't offer a time-limited free trial, but we do offer a comprehensive live demo where our team can walk you through all the features and answer your specific questions. Our Starter plan is also a great, low-cost way to get started and see if MotionPOS is right for you."
   },
   {
-    question: "How does the AI animation selection work?",
-    answer: "Our proprietary AI model has been trained to understand the context of various point-of-sale operations. When an action is performed, like a successful payment or an error, the system sends a description to the AI, which instantly selects the most appropriate and engaging animation for the 3D character to perform."
+    question: "How does the animation selection work?",
+    answer: "The system understands the context of various point-of-sale operations. When an action is performed, like a successful payment or an error, the system selects the most appropriate and engaging animation for the 3D character to perform based on pre-defined logic."
   }
 ];
 

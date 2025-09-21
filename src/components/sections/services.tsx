@@ -1,12 +1,8 @@
+import React from 'react';
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart, Users, ShoppingCart, Bot, Zap, Package } from "lucide-react";
 
 const services = [
-  {
-    icon: <Bot />,
-    title: "AI Character Interaction",
-    description: "Engage users with a 3D character that responds to POS operations in real-time, powered by AI."
-  },
   {
     icon: <ShoppingCart />,
     title: "Streamlined Sales",
