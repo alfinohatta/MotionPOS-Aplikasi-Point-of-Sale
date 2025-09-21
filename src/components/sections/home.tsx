@@ -5,10 +5,24 @@ import CharacterViewer from '@/components/3d/character-viewer';
 import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { selectAnimation } from '@/ai/flows/dynamically-select-animation';
 
 export default function HomeSection() {
   const [animation, setAnimation] = useState('idle');
   const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleAnimationTrigger = async (description: string) => {
+    setIsLoading(true);
+    try {
+      const result = await selectAnimation({ posOperationDescription: description });
+      setAnimation(result.animationName);
+    } catch (error) {
+      console.error('Gagal memilih animasi:', error);
+      setAnimation('error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <section id="home" className="w-full pt-12 md:pt-24 lg:pt-32 border-b">
@@ -17,10 +31,10 @@ export default function HomeSection() {
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline text-balance">
-                Berikan Kepribadian pada Titik Penjualan Anda
+                Titik Penjualan Anda, Kini Punya Kepribadian
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl text-balance">
-                MotionPOS mengubah transaksi standar yang tidak personal menjadi momen yang menyenangkan dan tak terlupakan. Sistem kami menggunakan karakter 3D dinamis yang bereaksi terhadap penjualan, pengembalian uang, dan interaksi pelanggan, menciptakan pengalaman yang lebih menarik bagi semua orang.
+                MotionPOS mengubah transaksi dingin dan standar menjadi momen interaktif yang menyenangkan. Sistem kami menggunakan karakter 3D dinamis yang merespons penjualan, pengembalian, dan interaksi pelanggan secara real-time, menciptakan pengalaman yang lebih manusiawi dan menarik bagi semua orang.
               </p>
             </div>
              <div className="flex flex-col sm:flex-row gap-4 mt-4">
@@ -29,6 +43,20 @@ export default function HomeSection() {
               </Button>
               <Button size="lg" variant="outline" asChild>
                 <Link href="#contact">Pesan Demo Langsung</Link>
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-2 mt-4">
+              <Button variant="outline" size="sm" onClick={() => handleAnimationTrigger('Pembayaran berhasil diterima dari pelanggan.')} disabled={isLoading}>
+                Pembayaran Diterima
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => handleAnimationTrigger('Memproses permintaan pengembalian dana.')} disabled={isLoading}>
+                Memproses
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => handleAnimationTrigger('Kartu kredit ditolak.')} disabled={isLoading}>
+                Error
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => handleAnimationTrigger('Konfirmasi pesanan pelanggan.')} disabled={isLoading}>
+                Konfirmasi
               </Button>
             </div>
           </div>

@@ -3,9 +3,9 @@ import { Users, Target, Eye, Zap } from 'lucide-react';
 import CharacterViewer from '@/components/3d/character-viewer';
 
 const teamMembers = [
-  { name: 'Alex Hudson', role: 'CEO & Visioner' },
+  { name: 'Alex Hudson', role: 'CEO & Visionaris' },
   { name: 'Ben Carter', role: 'Animator Karakter Utama' },
-  { name: 'Chloe Davis', role: 'Insinyur Perangkat Lunak Prinsipal' },
+  { name: 'Chloe Davis', role: 'Insinyur Perangkat Lunak Utama' },
   { name: 'David Evans', role: 'Kepala Desain Interaksi' },
 ];
 
@@ -16,9 +16,9 @@ export default function AboutSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Tentang Kami</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Orang-orang di Balik Gerakan</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Para Inovator di Balik Gerakan</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS lahir dari pengamatan sederhana: transaksi ritel telah menjadi tidak personal dan robotik. Kami mengumpulkan tim animator, insinyur, dan pakar ritel untuk menghidupkan kembali percikan kehidupan di konter pembayaran. Perjalanan kami lebih dari sekadar perangkat lunak; ini tentang menciptakan momen kegembiraan dalam interaksi sehari-hari.
+              MotionPOS lahir dari sebuah pengamatan sederhana: transaksi ritel telah menjadi dingin dan robotik. Kami mengumpulkan tim yang terdiri dari para animator, insinyur, dan pakar ritel untuk menyuntikkan kembali kehidupan ke dalam proses pembayaran. Ini bukan hanya tentang perangkat lunak; ini tentang menciptakan momen kegembiraan dalam interaksi sehari-hari.
             </p>
           </div>
         </div>
@@ -31,26 +31,26 @@ export default function AboutSection() {
               <li>
                 <div className="grid gap-1">
                   <h3 className="text-xl font-bold flex items-center gap-2"><Eye className="text-primary"/>Visi Kami</h3>
-                  <p className="text-muted-foreground">Untuk menciptakan standar industri baru di mana sistem point-of-sale bukan hanya alat, tetapi mitra yang menarik dalam perdagangan yang meningkatkan pengalaman pelanggan secara global.</p>
+                  <p className="text-muted-foreground">Menjadi standar industri baru di mana sistem point-of-sale bukan lagi sekadar alat, melainkan mitra interaktif dalam perdagangan yang memperkaya pengalaman pelanggan secara global.</p>
                 </div>
               </li>
               <li>
                 <div className="grid gap-1">
                   <h3 className="text-xl font-bold flex items-center gap-2"><Target className="text-primary"/>Misi Kami</h3>
-                  <p className="text-muted-foreground">Untuk memberdayakan bisnis dari semua ukuran dengan solusi POS yang terjangkau, intuitif, dan hidup yang menyederhanakan operasi dan meninggalkan kesan positif yang langgeng pada setiap pelanggan.</p>
+                  <p className="text-muted-foreground">Memberdayakan bisnis dari semua skala dengan solusi POS yang intuitif, terjangkau, dan penuh kehidupan, yang menyederhanakan operasi dan meninggalkan kesan mendalam pada setiap pelanggan.</p>
                 </div>
               </li>
               <li>
                 <div className="grid gap-1">
                   <h3 className="text-xl font-bold flex items-center gap-2"><Zap className="text-primary"/>Nilai-nilai Kami</h3>
-                  <p className="text-muted-foreground">Kami memperjuangkan kreativitas dalam teknologi, memprioritaskan kebutuhan dan kesuksesan klien kami, dan mempertahankan pengejaran inovasi dan kualitas tanpa henti dalam setiap aspek pekerjaan kami.</p>
+                  <p className="text-muted-foreground">Inovasi, Empati, dan Keunggulan. Kami merayakan kreativitas dalam teknologi, memprioritaskan kesuksesan klien, dan tanpa henti mengejar kualitas dalam setiap aspek pekerjaan kami.</p>
                 </div>
               </li>
             </ul>
           </div>
         </div>
         <div className="mt-12">
-          <h3 className="text-3xl font-bold tracking-tighter text-center sm:text-4xl font-headline mb-8">Temui Tim Inti</h3>
+          <h3 className="text-3xl font-bold tracking-tighter text-center sm:text-4xl font-headline mb-8">Temui Tim Inti Kami</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {teamMembers.map((member) => (
               <Card key={member.name} className="text-center border-0 shadow-none bg-transparent">

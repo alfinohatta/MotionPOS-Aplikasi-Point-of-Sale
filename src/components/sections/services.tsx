@@ -5,33 +5,33 @@ import { BarChart, Users, ShoppingCart, Package, CreditCard, Bot } from "lucide-
 const services = [
   {
     icon: <ShoppingCart />,
-    title: "Antarmuka Penjualan yang Intuitif",
-    description: "Proses transaksi secepat kilat. Desain kami yang bersih dan ramah pengguna meminimalkan waktu pelatihan dan mengurangi kesalahan di konter."
+    title: "Antarmuka Penjualan Intuitif",
+    description: "Lakukan transaksi dengan kecepatan kilat melalui antarmuka yang dirancang untuk efisiensi maksimal. Desain kami yang bersih meminimalkan waktu pelatihan staf dan mengurangi kesalahan input."
   },
   {
     icon: <Package />,
     title: "Sinkronisasi Inventaris Real-Time",
-    description: "Jangan pernah menjual barang yang kehabisan stok lagi. Level inventaris Anda diperbarui secara otomatis di semua saluran dengan setiap penjualan dan pengembalian."
+    description: "Ucapkan selamat tinggal pada penjualan barang yang habis. Stok diperbarui secara otomatis di semua saluran penjualan—online dan offline—dengan setiap transaksi, pengembalian, atau transfer."
   },
   {
     icon: <BarChart />,
-    title: "Analitik yang Dapat Ditindaklanjuti",
-    description: "Lebih dari sekadar angka penjualan dasar. Identifikasi produk terlaris, jam tersibuk, dan staf berkinerja terbaik untuk membuat keputusan bisnis yang lebih cerdas."
+    title: "Analitik yang Mendalam & Dapat Ditindaklanjuti",
+    description: "Melampaui angka penjualan dasar. Dasbor kami yang kuat membantu Anda mengidentifikasi tren, produk terlaris, jam sibuk, dan kinerja staf untuk keputusan bisnis yang lebih cerdas."
   },
   {
     icon: <Users />,
-    title: "CRM Pelanggan Terintegrasi",
-    description: "Bangun hubungan yang langgeng. Lacak riwayat pembelian pelanggan, kelola informasi kontak, dan terapkan program loyalitas yang ditargetkan dengan mudah."
+    title: "Manajemen Hubungan Pelanggan (CRM)",
+    description: "Bangun loyalitas yang langgeng. Lacak riwayat pembelian, kelola profil pelanggan, dan terapkan program hadiah yang dipersonalisasi untuk mendorong kunjungan berulang."
   },
   {
     icon: <CreditCard />,
-    title: "Pemrosesan Pembayaran yang Fleksibel",
-    description: "Terima semua kartu kredit utama, pembayaran seluler, dan kartu hadiah melalui integrasi gateway pembayaran kami yang aman dan andal."
+    title: "Pemrosesan Pembayaran Terintegrasi",
+    description: "Terima berbagai metode pembayaran, mulai dari kartu kredit dan debit hingga dompet digital dan kode QR, melalui gateway pembayaran terkemuka yang aman dan andal."
   },
   {
     icon: <Bot />,
-    title: "Interaksi Karakter yang Menarik",
-    description: "Jantung dari MotionPOS. Karakter animasi yang ramah memberikan umpan balik yang menyenangkan untuk penjualan, kesalahan, dan konfirmasi, membuat pembayaran menjadi menyenangkan."
+    title: "Interaksi Karakter AI yang Menarik",
+    description: "Inilah inti dari MotionPOS. Karakter 3D yang digerakkan oleh AI memberikan umpan balik visual yang menyenangkan, mengubah setiap transaksi menjadi pengalaman yang berkesan dan positif."
   }
 ];
 
@@ -42,9 +42,9 @@ export default function ServicesSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Fitur</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">POS yang Lebih Cerdas dan Personal</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Lebih dari Sekadar POS, Sebuah Pengalaman</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS lebih dari sekadar mesin kasir. Ini adalah platform all-in-one yang kuat yang dirancang untuk menyederhanakan operasi Anda, melibatkan pelanggan Anda, dan memberikan wawasan yang Anda butuhkan untuk mengembangkan bisnis Anda dari bawah ke atas.
+              MotionPOS adalah platform lengkap yang dirancang untuk menyederhanakan operasi, memikat pelanggan, dan memberikan wawasan untuk pertumbuhan. Setiap fitur dibuat untuk memberdayakan bisnis Anda, dari kasir hingga ruang rapat.
             </p>
           </div>
         </div>

@@ -12,9 +12,9 @@ import { useToast } from "@/hooks/use-toast";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Nama harus terdiri dari minimal 2 karakter." }),
-  email: z.string().email({ message: "Silakan masukkan alamat email yang valid." }),
-  message: z.string().min(10, { message: "Pesan Anda harus terdiri dari minimal 10 karakter." }),
+  name: z.string().min(2, { message: "Nama harus memiliki setidaknya 2 karakter." }),
+  email: z.string().email({ message: "Harap masukkan alamat email yang valid." }),
+  message: z.string().min(10, { message: "Pesan Anda harus memiliki setidaknya 10 karakter." }),
 });
 
 export default function ContactSection() {
@@ -31,8 +31,8 @@ export default function ContactSection() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Pesan Diterima!",
-      description: "Terima kasih atas minat Anda. Kami telah menerima pesan Anda dan akan menghubungi Anda dalam satu hari kerja.",
+      title: "Pesan Terkirim!",
+      description: "Terima kasih atas minat Anda. Kami telah menerima pesan Anda dan akan segera menghubungi Anda.",
     });
     form.reset();
   }
@@ -43,9 +43,9 @@ export default function ContactSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Hubungi Kami</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Mari Mulai Percakapan</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Mari Kita Mulai Percakapan</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Penasaran bagaimana MotionPOS dapat mengubah bisnis Anda? Atau mungkin Anda memiliki pertanyaan spesifik untuk tim kami. Kami di sini untuk memberikan jawaban dan memandu Anda menuju solusi yang sempurna. Hubungi kami hari ini.
+              Ingin tahu bagaimana MotionPOS dapat mengubah bisnis Anda? Atau mungkin Anda memiliki pertanyaan khusus untuk tim kami. Kami siap memberikan jawaban dan memandu Anda menuju solusi yang sempurna. Hubungi kami hari ini.
             </p>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function ContactSection() {
                   <Mail className="h-8 w-8 text-primary mt-1" />
                   <div>
                     <h3 className="text-lg font-semibold">Email Kami</h3>
-                    <p className="text-muted-foreground">Untuk demo, penjualan, dan pertanyaan umum.</p>
+                    <p className="text-muted-foreground">Untuk pertanyaan penjualan, demo, dan umum.</p>
                     <a href="mailto:halo@motionpos.com" className="text-primary hover:underline">halo@motionpos.com</a>
                   </div>
                 </CardContent>

@@ -5,28 +5,28 @@ import Link from "next/link";
 
 const jobOpenings = [
   {
-    title: "Insinyur Frontend Senior (React)",
+    title: "Insinyur Frontend Senior (React & Three.js)",
     location: "Jarak Jauh",
     department: "Teknik",
-    description: "Arsitek pengalaman yang dihadapi pengguna dari MotionPOS. Anda akan memimpin dalam mengembangkan fitur-fitur baru, mengoptimalkan kinerja, dan memastikan UI kami sama menyenangkannya dengan karakter kami."
+    description: "Jadilah arsitek pengalaman pengguna MotionPOS. Anda akan memimpin pengembangan fitur-fitur baru, mengoptimalkan kinerja rendering 3D, dan memastikan antarmuka kami seinovatif karakternya."
   },
   {
     title: "Animator 3D Teknis",
     location: "Jarak Jauh",
     department: "Kreatif",
-    description: "Menjembatani kesenjangan antara seni dan kode. Anda akan bertanggung jawab untuk rigging, skinning, dan mengimplementasikan animasi karakter dalam lingkungan web real-time kami, memastikan mereka ekspresif dan berkinerja."
+    description: "Menjembatani seni dan kode. Anda akan bertanggung jawab untuk rigging, skinning, dan implementasi animasi karakter dalam lingkungan web real-time kami, memastikan mereka ekspresif dan berkinerja tinggi."
   },
   {
-    title: "Insinyur DevOps & Infrastruktur",
+    title: "Insinyur Infrastruktur & DevOps",
     location: "New York, NY",
     department: "Teknik",
-    description: "Bangun dan pelihara tulang punggung MotionPOS. Anda akan mengelola infrastruktur cloud kami, pipeline CI/CD, dan memastikan sistem kami dapat diskalakan, andal, dan aman untuk basis pengguna global."
+    description: "Bangun dan pelihara tulang punggung MotionPOS. Anda akan mengelola infrastruktur cloud kami, pipeline CI/CD, dan menjamin skalabilitas, keandalan, serta keamanan sistem untuk basis pengguna global kami."
   },
   {
-    title: "Manajer Kesuksesan Pelanggan",
+    title: "Spesialis Kesuksesan Pelanggan",
     location: "Jarak Jauh",
-    department: "Penjualan & Dukungan",
-    description: "Jadilah advokat utama bagi klien kami. Anda akan melakukan orientasi bisnis baru, memberikan dukungan proaktif, dan mengumpulkan umpan balik untuk membantu membentuk masa depan produk kami dan memastikan loyalitas pelanggan."
+    department: "Dukungan & Penjualan",
+    description: "Jadilah advokat utama bagi klien kami. Anda akan melakukan orientasi untuk bisnis baru, memberikan dukungan proaktif, dan mengumpulkan umpan balik untuk membentuk masa depan produk kami."
   }
 ];
 
@@ -37,9 +37,9 @@ export default function CareersSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Karir</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Bangun Masa Depan Perdagangan Bersama Kami</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Bergabunglah dengan Kami Membentuk Masa Depan Ritel</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Kami adalah kumpulan para pemimpi dan pembangun yang disatukan oleh satu misi. Jika Anda terdorong oleh tantangan memecahkan masalah kompleks dengan solusi kreatif dan ingin memberikan dampak nyata pada bagaimana bisnis dan pelanggan berinteraksi, perjalanan Anda bisa dimulai di sini.
+              Kami adalah tim yang terdiri dari para pemimpi dan pembangun yang bersatu dalam sebuah misi. Jika Anda tertantang untuk memecahkan masalah kompleks dengan solusi kreatif dan ingin membuat dampak nyata, perjalanan Anda dimulai di sini.
             </p>
           </div>
         </div>

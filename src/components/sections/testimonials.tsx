@@ -4,21 +4,21 @@ import CharacterViewer from "@/components/3d/character-viewer";
 const testimonials = [
   {
     id: 'testimonial_1',
-    name: "Sarah L.",
-    role: "Pemilik, Butik 'The Gilded Petal'",
-    quote: "MotionPOS secara fundamental telah mengubah pengalaman pembayaran kami. Ini bukan lagi tugas, tetapi pembuka percakapan. Pelanggan benar-benar tersenyum melihat reaksi karakter. Ini adalah detail kecil yang berdampak besar pada suasana toko kami."
+    name: "Clara S.",
+    role: "Pemilik, Butik 'Éclat'",
+    quote: "MotionPOS telah mengubah cara kami berinteraksi dengan pelanggan. Proses pembayaran bukan lagi sekadar transaksi, melainkan sebuah pertunjukan kecil. Anak-anak menyukainya, dan orang tua menghargai sentuhan modern ini. Suasana toko kami menjadi jauh lebih hidup."
   },
   {
     id: 'testimonial_2',
-    name: "Marco R.",
-    role: "Manajer, Kopi 'Daily Grind'",
-    quote: "Selama jam sibuk pagi, kecepatan dan semangat adalah segalanya. Sistem ini sangat cepat, dan animasi karakternya secara mengejutkan merupakan peningkat suasana hati yang efektif bagi staf saya dan pelanggan yang menunggu dalam antrean. Kami telah melihat peningkatan efisiensi yang jelas."
+    name: "Budi P.",
+    role: "Manajer Operasional, 'Kopi Pagi'",
+    quote: "Di jam-jam puncak, setiap detik berharga. Sistem MotionPOS luar biasa cepat, dan yang mengejutkan, animasi karakternya menjadi pendorong semangat bagi barista dan pelanggan yang antre. Efisiensi kami meningkat, begitu juga dengan ulasan positif pelanggan."
   },
   {
     id: 'testimonial_3',
-    name: "Jordan T.",
-    role: "CEO, Toko Pop-up 'Innovate & Co'",
-    quote: "Sebagai merek yang berorientasi pada teknologi, alat kami perlu mencerminkan identitas kami. MotionPOS ramping, modern, dan interaksi animasinya benar-benar mengesankan tanpa mengganggu. Rasanya seperti kami menggunakan teknologi dari masa depan, dan klien kami menyadarinya."
+    name: "Rian T.",
+    role: "Pendiri, 'Gizmotech'",
+    quote: "Sebagai merek yang berfokus pada inovasi, alat yang kami gunakan harus mencerminkan identitas kami. MotionPOS ramping, modern, dan interaksi animasinya sangat mengesankan tanpa berlebihan. Rasanya kami menggunakan teknologi dari masa depan, dan pelanggan kami menyadarinya."
   }
 ];
 
@@ -29,9 +29,9 @@ export default function TestimonialsSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Testimonial</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Dari Mitra Kami di Ritel</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Apa Kata Mitra Ritel Kami</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Kami bangga dapat bermitra dengan bisnis dari semua ukuran. Tapi jangan hanya percaya kata-kata kami—inilah yang dikatakan klien kami tentang pengalaman mereka dengan MotionPOS.
+              Kami bangga menjadi mitra pertumbuhan bisnis dari berbagai skala. Jangan hanya percaya kata-kata kami—simak apa yang dikatakan klien kami tentang dampak MotionPOS terhadap operasi dan pengalaman pelanggan mereka.
             </p>
           </div>
         </div>

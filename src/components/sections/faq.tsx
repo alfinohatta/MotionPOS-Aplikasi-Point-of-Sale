@@ -7,24 +7,24 @@ import {
 
 const faqs = [
   {
-    question: "Perangkat keras spesifik apa yang kompatibel dengan MotionPOS?",
-    answer: "MotionPOS adalah aplikasi berbasis web dan berfungsi di perangkat apa pun dengan browser modern. Untuk periferal, ia terintegrasi dengan mulus dengan sebagian besar printer tanda terima USB atau Bluetooth (seperti Star Micronics atau Epson), pemindai barcode (dari merek seperti Zebra atau Honeywell), dan terminal pembayaran yang mendukung integrasi berbasis web, seperti Stripe Terminal atau Square Terminal."
+    question: "Perangkat keras apa yang kompatibel dengan MotionPOS?",
+    answer: "Sebagai aplikasi berbasis web, MotionPOS berjalan di perangkat apa pun dengan browser modern. Untuk periferal, ia terintegrasi dengan sebagian besar printer struk (seperti Star Micronics, Epson), pemindai barcode, dan laci kas, baik melalui koneksi USB maupun Bluetooth. Terminal pembayaran terintegrasi melalui mitra seperti Stripe dan Square."
   },
   {
-    question: "Bisakah saya menyesuaikan animasi karakter, bukan hanya modelnya?",
-    answer: "Ya. Paket Enterprise kami menawarkan layanan animasi yang sepenuhnya kustom. Anda dapat menentukan gerakan spesifik untuk acara seperti penjualan besar, pengembalian uang, atau bahkan item tertentu yang dipindai. Kami akan bekerja sama dengan Anda untuk membuat set animasi unik yang mencerminkan kepribadian merek Anda."
+    question: "Bisakah saya menyesuaikan animasi selain model karakternya?",
+    answer: "Tentu saja. Paket Enterprise kami mencakup layanan animasi kustom penuh. Anda dapat menentukan gerakan unik untuk berbagai peristiwa—seperti penjualan besar, pengembalian dana, atau bahkan saat item tertentu dipindai—untuk mencerminkan kepribadian merek Anda secara sempurna."
   },
   {
-    question: "Bagaimana data pelanggan dan penjualan kami dilindungi?",
-    answer: "Keamanan data adalah yang terpenting. Semua data dienkripsi saat transit menggunakan TLS 1.3 dan saat disimpan dengan enkripsi AES-256. Infrastruktur kami sesuai dengan PCI DSS, dan kami tidak pernah menyimpan nomor kartu kredit mentah di server kami. Semua pemrosesan pembayaran ditangani oleh gateway pembayaran bersertifikat."
+    question: "Bagaimana keamanan data pelanggan dan penjualan saya dijamin?",
+    answer: "Keamanan adalah prioritas utama kami. Semua data dienkripsi saat transit (TLS 1.3) dan saat disimpan (AES-256). Infrastruktur kami mematuhi standar PCI DSS, dan kami tidak pernah menyimpan data kartu kredit mentah. Seluruh pemrosesan pembayaran ditangani oleh gateway yang bersertifikat."
   },
   {
-    question: "Seperti apa orientasi dan dukungan untuk pelanggan baru?",
-    answer: "Setiap pelanggan baru di paket Pro dan Enterprise kami menerima sesi orientasi khusus untuk mengkonfigurasi sistem mereka. Pengguna paket pro mendapatkan dukungan email dan obrolan 24/7, sementara pengguna Enterprise memiliki manajer akun khusus dan jalur dukungan langsung dengan waktu respons yang dijamin."
+    question: "Seperti apa proses orientasi dan dukungan untuk pelanggan baru?",
+    answer: "Setiap pelanggan paket Pro dan Enterprise mendapatkan sesi orientasi personal untuk mengonfigurasi sistem sesuai kebutuhan mereka. Pengguna Pro mendapatkan dukungan prioritas 24/7 melalui email dan obrolan, sementara pengguna Enterprise memiliki manajer akun khusus dan SLA untuk waktu respons yang terjamin."
   },
   {
-    question: "Bagaimana sistem memutuskan animasi mana yang akan diputar?",
-    answer: "Sistem menggunakan mesin aturan yang sederhana namun kuat. Anda dapat menentukan pemicu berdasarkan jenis transaksi (penjualan, pengembalian dana, pembatalan), status pembayaran (berhasil, gagal), atau bahkan SKU produk tertentu. Misalnya, animasi 'konfirmasi' diputar pada penjualan yang berhasil, sementara animasi 'kesalahan' diputar pada pembayaran yang gagal. Semuanya dapat dikonfigurasi sesuai kebutuhan Anda."
+    question: "Bagaimana sistem memutuskan animasi mana yang akan ditampilkan?",
+    answer: "Sistem ini menggunakan mesin aturan AI yang cerdas. Anda dapat menetapkan pemicu berdasarkan jenis transaksi (penjualan, pengembalian), status pembayaran (berhasil, gagal), atau bahkan SKU produk. AI kami kemudian memilih animasi yang paling sesuai secara kontekstual dari perpustakaan Anda untuk ditampilkan."
   }
 ];
 
@@ -35,9 +35,9 @@ export default function FaqSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">FAQ</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Pertanyaan Anda, Terjawab</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Pertanyaan yang Sering Diajukan</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Kami telah mengumpulkan jawaban atas pertanyaan paling umum yang kami terima. Jika Anda tidak menemukan apa yang Anda cari, jangan ragu untuk menghubungi tim kami secara langsung.
+              Kami telah menyusun jawaban untuk pertanyaan paling umum. Jika Anda tidak menemukan yang Anda cari, jangan ragu untuk menghubungi tim kami untuk mendapatkan klarifikasi lebih lanjut.
             </p>
           </div>
         </div>

@@ -7,7 +7,7 @@ const partners = [
   "QuickBooks",
   "Mailchimp",
   "Xero",
-  "Google",
+  "WooCommerce",
   "Square"
 ];
 
@@ -18,9 +18,9 @@ export default function PartnersSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Integrasi</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Hubungkan Seluruh Alur Kerja Anda</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Terhubung dengan Ekosistem Anda</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS dibangun untuk menjadi pusat operasi ritel Anda, bukan silo lain. Kami berintegrasi dengan mulus dengan pemroses pembayaran terkemuka, platform e-commerce, dan perangkat lunak akuntansi yang sudah Anda andalkan untuk menjalankan bisnis Anda secara efisien.
+              MotionPOS dirancang sebagai pusat operasi ritel Anda, bukan sebagai sistem yang terisolasi. Kami terintegrasi secara mulus dengan pemroses pembayaran, platform e-commerce, dan perangkat lunak akuntansi terkemuka yang sudah Anda gunakan untuk menjalankan bisnis secara efisien.
             </p>
           </div>
         </div>
