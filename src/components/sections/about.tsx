@@ -1,5 +1,6 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, Target, Eye, Zap } from 'lucide-react';
+import CharacterViewer from '@/components/3d/character-viewer';
 
 const teamMembers = [
   { name: 'Alex Hudson', role: 'CEO & Visionary' },
@@ -22,8 +23,8 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
-          <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
-            <p className="text-muted-foreground">Placeholder for a team brainstorming session</p>
+          <div className="w-full h-64 md:h-96 bg-muted rounded-xl perspective-1000">
+            <CharacterViewer animationName="thinking" />
           </div>
           <div className="flex flex-col justify-center space-y-4">
             <ul className="grid gap-6">
@@ -54,7 +55,7 @@ export default function AboutSection() {
             {teamMembers.map((member) => (
               <Card key={member.name} className="text-center border-0 shadow-none bg-transparent">
                 <CardContent className="flex flex-col items-center gap-4 pt-6">
-                  <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center">
+                  <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center animate-float">
                     <Users className="w-12 h-12 text-muted-foreground" />
                   </div>
                   <div>

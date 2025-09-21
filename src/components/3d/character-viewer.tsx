@@ -14,7 +14,7 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
 
-  const modelUrl = 'https://models.readyplayer.me/6596956e628464673903a483.glb';
+  const modelUrl = 'https://models.readyplayer.me/6696773531ed42951d31d48c.glb';
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -101,6 +101,7 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
         processing: ['walking', 'walk', 'talking'],
         error: ['no', 'headshake', 'sad idle'],
         confirm: ['yes', 'thumbs up', 'hip hop dancing'],
+        thinking: ['thinking', 'head nod'],
       };
       
       const targetAnimationKeys = animMap[name.toLowerCase()] || ['idle'];

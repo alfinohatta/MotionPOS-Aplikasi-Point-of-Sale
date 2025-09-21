@@ -38,7 +38,7 @@ const services = [
 export default function ServicesSection() {
   return (
     <section id="services" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container px-4 md:px-6">
+      <div className="container px-4 md:px-6 perspective-1000">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Features</div>
@@ -50,9 +50,9 @@ export default function ServicesSection() {
         </div>
         <div className="mx-auto grid max-w-5xl gap-8 py-12 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <Card key={service.title} className="hover:shadow-lg transition-shadow duration-300">
+            <Card key={service.title} className="card-3d bg-secondary/20 border-primary/20 hover:border-primary transition-all duration-300">
               <CardHeader className="flex flex-col items-center text-center gap-4">
-                <div className="bg-primary/20 text-primary p-4 rounded-full">
+                <div className="bg-primary/20 text-primary p-4 rounded-full animate-float">
                   {React.cloneElement(service.icon, { className: "w-8 h-8" })}
                 </div>
                 <div className="grid gap-1">
