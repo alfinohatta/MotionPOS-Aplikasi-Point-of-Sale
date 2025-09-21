@@ -22,7 +22,6 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { useRouter } from 'next/navigation';
 import { handleSignIn } from '@/app/actions/auth';
 import Logo from '@/components/common/logo';
 
@@ -33,7 +32,6 @@ const formSchema = z.object({
 
 export default function LoginPage() {
   const { toast } = useToast();
-  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,7 +46,7 @@ export default function LoginPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
-    // The handleSignIn server action will handle the redirect on success.
+    // The server action will handle the redirect on success.
     // We only need to handle the error case here.
     const result = await handleSignIn(formData);
 

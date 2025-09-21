@@ -51,18 +51,18 @@ export default function SignupPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
-    const { error } = await handleSignUp(formData);
+    const result = await handleSignUp(formData);
 
-    if (error) {
+    if (result.error) {
       toast({
         title: 'Gagal Mendaftar',
-        description: error.message,
+        description: result.error.message,
         variant: 'destructive',
       });
     } else {
       toast({
         title: 'Pendaftaran Berhasil',
-        description: 'Silakan login dengan akun yang baru Anda buat.',
+        description: 'Pendaftaran berhasil. Silakan cek email Anda untuk verifikasi dan kemudian login.',
       });
       router.push('/login');
     }

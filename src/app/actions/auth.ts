@@ -11,7 +11,7 @@ export async function handleSignUp(formData: FormData) {
   const password = formData.get('password') as string;
   const fullName = formData.get('fullName') as string;
 
-  // Check if user already exists in public.users table
+  // Check if user already exists
   const { data: existingUser, error: existingUserError } = await supabase
     .from('users')
     .select('email')
@@ -22,10 +22,13 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: 'Pengguna dengan email ini sudah terdaftar.' } };
   }
   
-  if(existingUserError && existingUserError.code !== 'PGRST116'){
-      console.error('Error checking existing user:', existingUserError);
-      return { error: { message: 'Gagal memeriksa pengguna yang ada.' } };
+  if (existingUserError && existingUserError.code !== 'PGRST116') { // PGRST116: no rows found
+    console.error('Error checking for existing user:', existingUserError);
+    return { error: { message: 'Gagal memeriksa pengguna.' } };
   }
+
+  // Hash the password
+  const passwordHash = await bcrypt.hash(password, 10);
 
   // Use Supabase Auth to create the user for session management
   const { data: authData, error: authError } = await supabase.auth.signUp({
@@ -35,19 +38,21 @@ export async function handleSignUp(formData: FormData) {
 
   if (authError) {
     console.error('Supabase Auth sign up error:', authError.message);
-    return { error: { message: authError.message || 'Gagal mendaftar pengguna.'} };
-  }
-  
-  if (!authData.user) {
-      return { error: { message: 'Gagal membuat pengguna di Supabase Auth.'}};
+    return { error: { message: authError.message || 'Gagal mendaftarkan pengguna.' } };
   }
 
-  // Now, insert into the public.users table using the ID from Supabase Auth
+  if (!authData.user) {
+    return { error: { message: 'Gagal membuat pengguna di Supabase Auth.' } };
+  }
+  
+  // Now, insert into the public.users table
   const { error: insertError } = await supabase.from('users').insert({
-    id: authData.user.id, // Use the UUID from auth.users
+    // Note: This custom schema does not link auth.users and public.users by UUID.
+    // This insert is for application-level logic. Session is handled by Supabase Auth.
     full_name: fullName,
     email: email,
-    role: 'cashier' // Default role as per your schema
+    password_hash: passwordHash, // Storing the hash
+    role: 'cashier' 
   });
 
   if (insertError) {
@@ -61,7 +66,6 @@ export async function handleSignUp(formData: FormData) {
   return { error: null };
 }
 
-
 export async function handleSignIn(formData: FormData) {
   const supabase = createClient();
   const email = formData.get('email') as string;
@@ -74,7 +78,6 @@ export async function handleSignIn(formData: FormData) {
 
   if (error) {
     console.error('Sign in error:', error.message);
-    // Use a generic message for security
     return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
   }
 
