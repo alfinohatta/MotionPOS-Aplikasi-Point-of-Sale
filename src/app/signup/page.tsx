@@ -70,6 +70,7 @@ export default function SignupPage() {
         variant: 'destructive',
       });
     }
+    // No success toast needed, as the page will redirect.
   }
 
   return (
