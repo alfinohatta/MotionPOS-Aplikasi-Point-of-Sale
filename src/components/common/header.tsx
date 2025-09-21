@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, Bot } from 'lucide-react';
+import { Menu, X, SquareActivity } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { NAV_LINKS } from '@/lib/constants';
@@ -26,7 +26,7 @@ export default function Header() {
     )}>
       <div className="container flex h-16 items-center justify-between">
         <Link href="#home" className="flex items-center gap-2 font-bold text-lg font-headline">
-          <Bot className="h-7 w-7 text-primary" />
+          <SquareActivity className="h-7 w-7 text-primary" />
           <span>MotionPOS</span>
         </Link>
         <nav className="hidden md:flex gap-6">
@@ -51,7 +51,7 @@ export default function Header() {
           <SheetContent side="right">
             <nav className="grid gap-6 text-lg font-medium mt-10">
               <Link href="#home" className="flex items-center gap-2 font-bold text-lg font-headline mb-4">
-                <Bot className="h-7 w-7 text-primary" />
+                <SquareActivity className="h-7 w-7 text-primary" />
                 <span>MotionPOS</span>
               </Link>
               {NAV_LINKS.map((link) => (
