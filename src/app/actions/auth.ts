@@ -15,7 +15,7 @@ export async function handleSignUp(formData: FormData) {
     password,
     options: {
       // Lewati konfirmasi email untuk mengaktifkan akun secara langsung.
-      email_confirm: true, 
+      email_confirm: true,
     },
   });
 
@@ -23,14 +23,14 @@ export async function handleSignUp(formData: FormData) {
     console.error('Sign up error:', authError?.message);
     const errorMessage = authError?.message.includes('rate limit')
       ? 'Terlalu banyak permintaan. Silakan coba lagi nanti.'
-      : authError?.message.includes('already registered')
+      : authError?.message.includes('User already registered')
       ? 'Pengguna dengan email ini sudah terdaftar.'
       : 'Gagal mendaftarkan pengguna: ' + (authError?.message || 'Terjadi kesalahan tidak dikenal.');
     return { error: { message: errorMessage } };
   }
 
   // 2. Langsung lakukan sign in untuk membuat sesi.
-  // INI ADALAH PERBAIKAN KUNCI: Panggil signInWithPassword dengan objek kredensial.
+  // Ini adalah perbaikan dari kesalahan sebelumnya.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -52,7 +52,7 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // PERBAIKAN KUNCI: Panggil signInWithPassword dengan objek kredensial.
+  // Panggil signInWithPassword dengan objek kredensial.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -61,7 +61,7 @@ export async function handleSignIn(formData: FormData) {
   if (error) {
     console.error('Sign in error:', error.message);
     if (error.message.includes('Invalid login credentials')) {
-        return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
+      return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
     }
     return { error: { message: `Gagal login: ${error.message}` } };
   }
