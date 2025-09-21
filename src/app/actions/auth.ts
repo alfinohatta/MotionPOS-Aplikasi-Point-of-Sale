@@ -38,6 +38,7 @@ export async function handleSignUp(formData: FormData) {
   }
   
   // 2. Simpan informasi profil tambahan ke tabel public.users kustom Anda.
+  // PENTING: Gunakan user_id dari authData.user.id untuk menghubungkan kedua tabel.
   const { error: profileError } = await supabase
     .from('users')
     .insert([
