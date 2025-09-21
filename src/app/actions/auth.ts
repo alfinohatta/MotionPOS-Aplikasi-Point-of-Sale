@@ -10,6 +10,8 @@ export async function handleSignUp(formData: FormData) {
   const password = formData.get('password') as string;
   const fullName = formData.get('fullName') as string;
 
+  // This will create a user in Supabase's `auth.users` table.
+  // The `data` option will store metadata in the `raw_user_meta_data` column.
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
@@ -23,13 +25,15 @@ export async function handleSignUp(formData: FormData) {
   });
   
   if (error) {
+    console.error('Sign up error:', error.message);
     return { error };
   }
+  
+  // The public.users table from the provided schema is not compatible with Supabase Auth's UUIDs.
+  // We will rely on the auth.users table for user data.
+  // The insert operation has been removed to prevent errors.
 
-  // NOTE: The public.users table in the new schema seems to be for a custom auth system
-  // and is not compatible with Supabase's built-in auth user ID (UUID vs Int).
-  // The insert operation is removed to prevent errors. The user data will exist in `auth.users`.
-
+  revalidatePath('/', 'layout');
   return { error: null };
 }
 
@@ -44,11 +48,12 @@ export async function handleSignIn(formData: FormData) {
   });
 
   if (error) {
+    console.error('Sign in error:', error.message);
     return { error };
   }
 
   revalidatePath('/', 'layout');
-  return { error: null };
+  redirect('/dashboard');
 }
 
 export async function handleSignOut() {

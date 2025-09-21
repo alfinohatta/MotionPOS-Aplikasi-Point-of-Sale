@@ -48,12 +48,12 @@ export default function LoginPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
-    const { error } = await handleSignIn(formData);
+    const result = await handleSignIn(formData);
 
-    if (error) {
+    if (result?.error) {
       toast({
         title: 'Gagal Login',
-        description: error.message,
+        description: result.error.message,
         variant: 'destructive',
       });
     } else {
@@ -61,7 +61,7 @@ export default function LoginPage() {
         title: 'Login Berhasil',
         description: 'Anda akan diarahkan ke dashboard.',
       });
-      router.push('/dashboard');
+      // The redirect is now handled by the server action, but we can refresh to ensure state update
       router.refresh();
     }
   }
