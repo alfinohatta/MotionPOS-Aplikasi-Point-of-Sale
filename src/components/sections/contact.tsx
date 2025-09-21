@@ -12,9 +12,9 @@ import { useToast } from "@/hooks/use-toast";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email address." }),
-  message: z.string().min(10, { message: "Your message should be at least 10 characters." }),
+  name: z.string().min(2, { message: "Nama harus terdiri dari minimal 2 karakter." }),
+  email: z.string().email({ message: "Silakan masukkan alamat email yang valid." }),
+  message: z.string().min(10, { message: "Pesan Anda harus terdiri dari minimal 10 karakter." }),
 });
 
 export default function ContactSection() {
@@ -31,8 +31,8 @@ export default function ContactSection() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Message Received!",
-      description: "Thank you for your interest. We've received your message and will be in touch within one business day.",
+      title: "Pesan Diterima!",
+      description: "Terima kasih atas minat Anda. Kami telah menerima pesan Anda dan akan menghubungi Anda dalam satu hari kerja.",
     });
     form.reset();
   }
@@ -42,10 +42,10 @@ export default function ContactSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Contact Us</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Let's Start a Conversation</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Hubungi Kami</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Mari Mulai Percakapan</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Curious about how MotionPOS can transform your business? Or perhaps you have a specific question for our team. We're here to provide answers and guide you toward the perfect solution. Reach out today.
+              Penasaran bagaimana MotionPOS dapat mengubah bisnis Anda? Atau mungkin Anda memiliki pertanyaan spesifik untuk tim kami. Kami di sini untuk memberikan jawaban dan memandu Anda menuju solusi yang sempurna. Hubungi kami hari ini.
             </p>
           </div>
         </div>
@@ -55,9 +55,9 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <Mail className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Email Us</h3>
-                    <p className="text-muted-foreground">For demos, sales, and general inquiries.</p>
-                    <a href="mailto:hello@motionpos.com" className="text-primary hover:underline">hello@motionpos.com</a>
+                    <h3 className="text-lg font-semibold">Email Kami</h3>
+                    <p className="text-muted-foreground">Untuk demo, penjualan, dan pertanyaan umum.</p>
+                    <a href="mailto:halo@motionpos.com" className="text-primary hover:underline">halo@motionpos.com</a>
                   </div>
                 </CardContent>
               </Card>
@@ -65,8 +65,8 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <Phone className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Call Us</h3>
-                    <p className="text-muted-foreground">For urgent support or direct sales questions.</p>
+                    <h3 className="text-lg font-semibold">Telepon Kami</h3>
+                    <p className="text-muted-foreground">Untuk dukungan mendesak atau pertanyaan penjualan langsung.</p>
                     <a href="tel:+18005550199" className="text-primary hover:underline">+1 (800) 555-0199</a>
                   </div>
                 </CardContent>
@@ -75,7 +75,7 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <MapPin className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Our Headquarters</h3>
+                    <h3 className="text-lg font-semibold">Kantor Pusat Kami</h3>
                     <p className="text-muted-foreground">123 Animation Avenue</p>
                     <p className="text-muted-foreground">Creativity City, CA 90210</p>
                   </div>
@@ -92,9 +92,9 @@ export default function ContactSection() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Full Name</FormLabel>
+                          <FormLabel>Nama Lengkap</FormLabel>
                           <FormControl>
-                            <Input placeholder="Your Name" {...field} />
+                            <Input placeholder="Nama Anda" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -105,9 +105,9 @@ export default function ContactSection() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email Address</FormLabel>
+                          <FormLabel>Alamat Email</FormLabel>
                           <FormControl>
-                            <Input placeholder="your.email@example.com" {...field} />
+                            <Input placeholder="email.anda@contoh.com" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -118,15 +118,15 @@ export default function ContactSection() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Your Message</FormLabel>
+                          <FormLabel>Pesan Anda</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="Tell us how we can help..." {...field} rows={6} />
+                            <Textarea placeholder="Beri tahu kami bagaimana kami dapat membantu..." {...field} rows={6} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" className="w-full" size="lg">Send Message</Button>
+                    <Button type="submit" className="w-full" size="lg">Kirim Pesan</Button>
                   </form>
                 </Form>
               </CardContent>

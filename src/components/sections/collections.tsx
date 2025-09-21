@@ -2,10 +2,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import CharacterViewer from "@/components/3d/character-viewer";
 
 const collections = [
-  { id: 'collection_1', title: 'The Modern Boutique', description: 'A minimalist setup with a crisp, high-definition display. Perfect for fashion and luxury brands where aesthetics are as important as the transaction itself.', animation: 'waving' },
-  { id: 'collection_2', title: 'The Bustling Cafe', description: 'A compact, durable tablet-based system designed for speed and high-volume. Keep the queue moving and serve more customers with a smile, animated or otherwise.', animation: 'confirm' },
-  { id: 'collection_3', title: 'The Gourmet Restaurant', description: 'An elegant, handheld solution for tableside ordering and payment. Enhance server mobility, reduce order errors, and turn tables faster during peak hours.', animation: 'thinking' },
-  { id: 'collection_4', title: 'The Neighborhood Grocer', description: 'A user-friendly, robust self-service kiosk. Empower your customers with a quick and easy checkout process, freeing up staff to provide more personalized service elsewhere.', animation: 'idle' },
+  { id: 'collection_1', title: 'Butik Modern', description: 'Pengaturan minimalis dengan tampilan definisi tinggi yang jernih. Sempurna untuk merek fashion dan mewah di mana estetika sama pentingnya dengan transaksi itu sendiri.', animation: 'waving' },
+  { id: 'collection_2', title: 'Kafe yang Ramai', description: 'Sistem berbasis tablet yang ringkas dan tahan lama yang dirancang untuk kecepatan dan volume tinggi. Jaga agar antrean tetap bergerak dan layani lebih banyak pelanggan dengan senyuman, baik animasi maupun tidak.', animation: 'confirm' },
+  { id: 'collection_3', title: 'Restoran Gourmet', description: 'Solusi genggam yang elegan untuk pemesanan dan pembayaran di meja. Tingkatkan mobilitas server, kurangi kesalahan pesanan, dan putar meja lebih cepat selama jam sibuk.', animation: 'thinking' },
+  { id: 'collection_4', title: 'Toko Kelontong Lingkungan', description: 'Kios swalayan yang ramah pengguna dan kuat. Berdayakan pelanggan Anda dengan proses pembayaran yang cepat dan mudah, membebaskan staf untuk memberikan layanan yang lebih personal di tempat lain.', animation: 'idle' },
 ];
 
 export default function CollectionsSection() {
@@ -14,10 +14,10 @@ export default function CollectionsSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Use Cases</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Designed for Every Countertop</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Kasus Penggunaan</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Dirancang untuk Setiap Meja Kasir</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS is not a one-size-fits-all solution. We've crafted tailored experiences that seamlessly blend into your specific business environment. See how our versatile platform adapts to various retail and hospitality scenarios, enhancing both function and form.
+              MotionPOS bukanlah solusi satu ukuran untuk semua. Kami telah menyusun pengalaman yang disesuaikan yang menyatu dengan mulus ke dalam lingkungan bisnis spesifik Anda. Lihat bagaimana platform serbaguna kami beradaptasi dengan berbagai skenario ritel dan perhotelan, meningkatkan fungsi dan bentuk.
             </p>
           </div>
         </div>

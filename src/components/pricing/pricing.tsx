@@ -5,44 +5,44 @@ import Link from "next/link";
 
 const pricingTiers = [
   {
-    name: "Starter",
+    name: "Pemula",
     price: "$49",
-    period: "/month",
-    description: "Perfect for new businesses or single-location shops getting started.",
+    period: "/bulan",
+    description: "Sempurna untuk bisnis baru atau toko satu lokasi yang baru memulai.",
     features: [
-      "1 Register License",
-      "Core POS Features",
-      "Standard Character Animations",
-      "Sales Analytics Dashboard",
-      "Community & Email Support"
+      "1 Lisensi Register",
+      "Fitur POS Inti",
+      "Animasi Karakter Standar",
+      "Dasbor Analitik Penjualan",
+      "Dukungan Komunitas & Email"
     ],
     isPopular: false,
   },
   {
     name: "Pro",
     price: "$99",
-    period: "/month",
-    description: "The complete solution for growing businesses that need more power.",
+    period: "/bulan",
+    description: "Solusi lengkap untuk bisnis yang sedang berkembang yang membutuhkan lebih banyak kekuatan.",
     features: [
-      "Up to 3 Registers",
-      "Everything in Starter, plus:",
-      "Advanced Inventory Management",
-      "Customer Loyalty Tools",
-      "Priority Email & Chat Support"
+      "Hingga 3 Register",
+      "Semua yang ada di Pemula, plus:",
+      "Manajemen Inventaris Lanjutan",
+      "Alat Loyalitas Pelanggan",
+      "Dukungan Email & Obrolan Prioritas"
     ],
     isPopular: true,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
+    name: "Perusahaan",
+    price: "Kustom",
     period: "",
-    description: "Tailor-made for multi-location businesses and franchises.",
+description: "Dibuat khusus untuk bisnis multi-lokasi dan waralaba.",
     features: [
-      "Unlimited Registers & Locations",
-      "Everything in Pro, plus:",
-      "Custom Character & Animation Design",
-      "Full API Access & Custom Integrations",
-      "Dedicated Account Manager & SLA"
+      "Register & Lokasi Tidak Terbatas",
+      "Semua yang ada di Pro, plus:",
+      "Desain Karakter & Animasi Kustom",
+      "Akses API Penuh & Integrasi Kustom",
+      "Manajer Akun Khusus & SLA"
     ],
     isPopular: false,
   }
@@ -54,10 +54,10 @@ export default function PricingSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Pricing</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Find the Perfect Fit for Your Business</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Harga</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Temukan yang Paling Sesuai untuk Bisnis Anda</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We offer simple, transparent pricing that scales with you. Choose the plan that meets your needs today, and know that we'll be here to support you as you grow. No hidden fees, no long-term contracts.
+              Kami menawarkan harga yang sederhana dan transparan yang dapat disesuaikan dengan Anda. Pilih paket yang memenuhi kebutuhan Anda hari ini, dan ketahuilah bahwa kami akan ada di sini untuk mendukung Anda saat Anda berkembang. Tanpa biaya tersembunyi, tanpa kontrak jangka panjang.
             </p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default function PricingSection() {
           {pricingTiers.map((tier) => (
             <Card key={tier.name} className={`flex flex-col ${tier.isPopular ? 'border-primary ring-2 ring-primary shadow-2xl' : ''}`}>
               {tier.isPopular && (
-                <div className="bg-primary text-primary-foreground text-center py-1.5 text-sm font-semibold rounded-t-lg">Most Popular</div>
+                <div className="bg-primary text-primary-foreground text-center py-1.5 text-sm font-semibold rounded-t-lg">Paling Populer</div>
               )}
               <CardHeader className="items-center text-center">
                 <CardTitle className="text-2xl font-headline">{tier.name}</CardTitle>
@@ -87,7 +87,7 @@ export default function PricingSection() {
               </CardContent>
               <CardFooter>
                 <Button asChild className="w-full" variant={tier.isPopular ? "default" : "outline"}>
-                  <Link href="#contact">{tier.name === "Enterprise" ? "Contact Sales" : "Get Started"}</Link>
+                  <Link href="#contact">{tier.name === "Enterprise" ? "Hubungi Penjualan" : "Memulai"}</Link>
                 </Button>
               </CardFooter>
             </Card>

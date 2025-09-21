@@ -7,24 +7,24 @@ import {
 
 const faqs = [
   {
-    question: "What specific hardware is compatible with MotionPOS?",
-    answer: "MotionPOS is a web-based application and works on any device with a modern browser. For peripherals, it seamlessly integrates with most USB or Bluetooth receipt printers (like Star Micronics or Epson), barcode scanners (from brands like Zebra or Honeywell), and payment terminals that support web-based integrations, such as Stripe Terminal or Square Terminal."
+    question: "Perangkat keras spesifik apa yang kompatibel dengan MotionPOS?",
+    answer: "MotionPOS adalah aplikasi berbasis web dan berfungsi di perangkat apa pun dengan browser modern. Untuk periferal, ia terintegrasi dengan mulus dengan sebagian besar printer tanda terima USB atau Bluetooth (seperti Star Micronics atau Epson), pemindai barcode (dari merek seperti Zebra atau Honeywell), dan terminal pembayaran yang mendukung integrasi berbasis web, seperti Stripe Terminal atau Square Terminal."
   },
   {
-    question: "Can I customize the character animations, not just the model?",
-    answer: "Yes. Our Enterprise plan offers fully custom animation services. You can define specific gestures for events like large sales, refunds, or even specific items being scanned. We'll work with you to create a unique animation set that reflects your brand's personality."
+    question: "Bisakah saya menyesuaikan animasi karakter, bukan hanya modelnya?",
+    answer: "Ya. Paket Enterprise kami menawarkan layanan animasi yang sepenuhnya kustom. Anda dapat menentukan gerakan spesifik untuk acara seperti penjualan besar, pengembalian uang, atau bahkan item tertentu yang dipindai. Kami akan bekerja sama dengan Anda untuk membuat set animasi unik yang mencerminkan kepribadian merek Anda."
   },
   {
-    question: "How is our customer and sales data protected?",
-    answer: "Data security is paramount. All data is encrypted in transit using TLS 1.3 and at rest with AES-256 encryption. Our infrastructure is PCI DSS compliant, and we never store raw credit card numbers on our servers. All payment processing is handled by certified payment gateways."
+    question: "Bagaimana data pelanggan dan penjualan kami dilindungi?",
+    answer: "Keamanan data adalah yang terpenting. Semua data dienkripsi saat transit menggunakan TLS 1.3 dan saat disimpan dengan enkripsi AES-256. Infrastruktur kami sesuai dengan PCI DSS, dan kami tidak pernah menyimpan nomor kartu kredit mentah di server kami. Semua pemrosesan pembayaran ditangani oleh gateway pembayaran bersertifikat."
   },
   {
-    question: "What does onboarding and support look like for a new customer?",
-    answer: "Every new customer on our Pro and Enterprise plans receives a dedicated onboarding session to configure their system. Pro plan users get 24/7 email and chat support, while Enterprise users have a dedicated account manager and a direct support line with guaranteed response times."
+    question: "Seperti apa orientasi dan dukungan untuk pelanggan baru?",
+    answer: "Setiap pelanggan baru di paket Pro dan Enterprise kami menerima sesi orientasi khusus untuk mengkonfigurasi sistem mereka. Pengguna paket pro mendapatkan dukungan email dan obrolan 24/7, sementara pengguna Enterprise memiliki manajer akun khusus dan jalur dukungan langsung dengan waktu respons yang dijamin."
   },
   {
-    question: "How does the system decide which animation to play?",
-    answer: "The system uses a simple but powerful rules engine. You can define triggers based on transaction types (sale, refund, void), payment status (success, failure), or even specific product SKUs. For example, a 'confirm' animation plays on a successful sale, while an 'error' animation plays on a failed payment. It’s all configurable to your needs."
+    question: "Bagaimana sistem memutuskan animasi mana yang akan diputar?",
+    answer: "Sistem menggunakan mesin aturan yang sederhana namun kuat. Anda dapat menentukan pemicu berdasarkan jenis transaksi (penjualan, pengembalian dana, pembatalan), status pembayaran (berhasil, gagal), atau bahkan SKU produk tertentu. Misalnya, animasi 'konfirmasi' diputar pada penjualan yang berhasil, sementara animasi 'kesalahan' diputar pada pembayaran yang gagal. Semuanya dapat dikonfigurasi sesuai kebutuhan Anda."
   }
 ];
 
@@ -35,9 +35,9 @@ export default function FaqSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">FAQ</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Your Questions, Answered</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Pertanyaan Anda, Terjawab</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We've compiled answers to the most common questions we receive. If you don't find what you're looking for, please don't hesitate to reach out to our team directly.
+              Kami telah mengumpulkan jawaban atas pertanyaan paling umum yang kami terima. Jika Anda tidak menemukan apa yang Anda cari, jangan ragu untuk menghubungi tim kami secara langsung.
             </p>
           </div>
         </div>

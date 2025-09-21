@@ -5,33 +5,33 @@ import { BarChart, Users, ShoppingCart, Package, CreditCard, Bot } from "lucide-
 const services = [
   {
     icon: <ShoppingCart />,
-    title: "Intuitive Sales Interface",
-    description: "Process transactions with lightning speed. Our clean, user-friendly design minimizes training time and reduces errors at the counter."
+    title: "Antarmuka Penjualan yang Intuitif",
+    description: "Proses transaksi secepat kilat. Desain kami yang bersih dan ramah pengguna meminimalkan waktu pelatihan dan mengurangi kesalahan di konter."
   },
   {
     icon: <Package />,
-    title: "Real-Time Inventory Sync",
-    description: "Never sell an out-of-stock item again. Your inventory levels are automatically updated across all channels with every single sale and return."
+    title: "Sinkronisasi Inventaris Real-Time",
+    description: "Jangan pernah menjual barang yang kehabisan stok lagi. Level inventaris Anda diperbarui secara otomatis di semua saluran dengan setiap penjualan dan pengembalian."
   },
   {
     icon: <BarChart />,
-    title: "Actionable Analytics",
-    description: "Go beyond basic sales numbers. Identify your best-selling products, busiest hours, and top-performing staff to make smarter business decisions."
+    title: "Analitik yang Dapat Ditindaklanjuti",
+    description: "Lebih dari sekadar angka penjualan dasar. Identifikasi produk terlaris, jam tersibuk, dan staf berkinerja terbaik untuk membuat keputusan bisnis yang lebih cerdas."
   },
   {
     icon: <Users />,
-    title: "Integrated Customer CRM",
-    description: "Build lasting relationships. Track customer purchase history, manage contact information, and implement targeted loyalty programs with ease."
+    title: "CRM Pelanggan Terintegrasi",
+    description: "Bangun hubungan yang langgeng. Lacak riwayat pembelian pelanggan, kelola informasi kontak, dan terapkan program loyalitas yang ditargetkan dengan mudah."
   },
   {
     icon: <CreditCard />,
-    title: "Flexible Payment Processing",
-    description: "Accept all major credit cards, mobile payments, and gift cards through our secure and reliable payment gateway integrations."
+    title: "Pemrosesan Pembayaran yang Fleksibel",
+    description: "Terima semua kartu kredit utama, pembayaran seluler, dan kartu hadiah melalui integrasi gateway pembayaran kami yang aman dan andal."
   },
   {
     icon: <Bot />,
-    title: "Engaging Character Interaction",
-    description: "The heart of MotionPOS. A friendly animated character provides delightful feedback for sales, errors, and confirmations, making checkout fun."
+    title: "Interaksi Karakter yang Menarik",
+    description: "Jantung dari MotionPOS. Karakter animasi yang ramah memberikan umpan balik yang menyenangkan untuk penjualan, kesalahan, dan konfirmasi, membuat pembayaran menjadi menyenangkan."
   }
 ];
 
@@ -41,10 +41,10 @@ export default function ServicesSection() {
       <div className="container px-4 md:px-6 perspective-1000">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Features</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">A Smarter, More Personal POS</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Fitur</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">POS yang Lebih Cerdas dan Personal</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS is more than just a cash register. It's a powerful, all-in-one platform designed to streamline your operations, engage your customers, and provide the insights you need to grow your business from the ground up.
+              MotionPOS lebih dari sekadar mesin kasir. Ini adalah platform all-in-one yang kuat yang dirancang untuk menyederhanakan operasi Anda, melibatkan pelanggan Anda, dan memberikan wawasan yang Anda butuhkan untuk mengembangkan bisnis Anda dari bawah ke atas.
             </p>
           </div>
         </div>

@@ -5,28 +5,28 @@ import Link from "next/link";
 
 const jobOpenings = [
   {
-    title: "Senior Frontend Engineer (React)",
-    location: "Remote",
-    department: "Engineering",
-    description: "Architect the user-facing experience of MotionPOS. You will take the lead on developing new features, optimizing performance, and ensuring our UI is as delightful as our characters."
+    title: "Insinyur Frontend Senior (React)",
+    location: "Jarak Jauh",
+    department: "Teknik",
+    description: "Arsitek pengalaman yang dihadapi pengguna dari MotionPOS. Anda akan memimpin dalam mengembangkan fitur-fitur baru, mengoptimalkan kinerja, dan memastikan UI kami sama menyenangkannya dengan karakter kami."
   },
   {
-    title: "Technical 3D Animator",
-    location: "Remote",
-    department: "Creative",
-    description: "Bridge the gap between art and code. You'll be responsible for rigging, skinning, and implementing character animations within our real-time web environment, ensuring they are expressive and performant."
+    title: "Animator 3D Teknis",
+    location: "Jarak Jauh",
+    department: "Kreatif",
+    description: "Menjembatani kesenjangan antara seni dan kode. Anda akan bertanggung jawab untuk rigging, skinning, dan mengimplementasikan animasi karakter dalam lingkungan web real-time kami, memastikan mereka ekspresif dan berkinerja."
   },
   {
-    title: "DevOps & Infrastructure Engineer",
+    title: "Insinyur DevOps & Infrastruktur",
     location: "New York, NY",
-    department: "Engineering",
-    description: "Build and maintain the backbone of MotionPOS. You will manage our cloud infrastructure, CI/CD pipelines, and ensure our systems are scalable, reliable, and secure for a global user base."
+    department: "Teknik",
+    description: "Bangun dan pelihara tulang punggung MotionPOS. Anda akan mengelola infrastruktur cloud kami, pipeline CI/CD, dan memastikan sistem kami dapat diskalakan, andal, dan aman untuk basis pengguna global."
   },
   {
-    title: "Customer Success Manager",
-    location: "Remote",
-    department: "Sales & Support",
-    description: "Be the primary advocate for our clients. You'll onboard new businesses, provide proactive support, and gather feedback to help shape the future of our product and ensure customer loyalty."
+    title: "Manajer Kesuksesan Pelanggan",
+    location: "Jarak Jauh",
+    department: "Penjualan & Dukungan",
+    description: "Jadilah advokat utama bagi klien kami. Anda akan melakukan orientasi bisnis baru, memberikan dukungan proaktif, dan mengumpulkan umpan balik untuk membantu membentuk masa depan produk kami dan memastikan loyalitas pelanggan."
   }
 ];
 
@@ -36,10 +36,10 @@ export default function CareersSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Careers</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Build the Future of Commerce With Us</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Karir</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Bangun Masa Depan Perdagangan Bersama Kami</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We are a collective of dreamers and builders united by a single mission. If you're driven by the challenge of solving complex problems with creative solutions and want to make a tangible impact on how businesses and customers interact, your journey could start here.
+              Kami adalah kumpulan para pemimpi dan pembangun yang disatukan oleh satu misi. Jika Anda terdorong oleh tantangan memecahkan masalah kompleks dengan solusi kreatif dan ingin memberikan dampak nyata pada bagaimana bisnis dan pelanggan berinteraksi, perjalanan Anda bisa dimulai di sini.
             </p>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function CareersSection() {
               </CardContent>
               <CardFooter>
                 <Button asChild variant="outline">
-                  <Link href="#contact">Apply Now</Link>
+                  <Link href="#contact">Lamar Sekarang</Link>
                 </Button>
               </CardFooter>
             </Card>

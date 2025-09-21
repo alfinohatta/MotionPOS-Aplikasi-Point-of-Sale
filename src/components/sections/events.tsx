@@ -6,18 +6,18 @@ import CharacterViewer from "@/components/3d/character-viewer";
 const events = [
   {
     id: "event_webinar_1",
-    date: "October 26, 2024",
-    title: "Webinar: The Psychology of Engaging Checkout",
-    description: "Our Head of Interaction Design, David Evans, explores how micro-interactions and animated feedback can reduce friction and improve customer sentiment during the payment process.",
-    type: "Online Webinar",
+    date: "26 Oktober 2024",
+    title: "Webinar: Psikologi Pembayaran yang Menarik",
+    description: "Kepala Desain Interaksi kami, David Evans, mengeksplorasi bagaimana interaksi mikro dan umpan balik animasi dapat mengurangi gesekan dan meningkatkan sentimen pelanggan selama proses pembayaran.",
+    type: "Webinar Online",
     animation: "thinking"
   },
   {
     id: "event_conference_1",
-    date: "November 12-14, 2024",
-    title: "Global RetailTech Expo 2024",
-    description: "Visit MotionPOS at booth #345 for a hands-on demo. See our latest character interactions, hardware integrations, and meet the founders. Exclusive show discounts available!",
-    type: "In-Person Conference",
+    date: "12-14 November 2024",
+    title: "Pameran Global RetailTech 2024",
+    description: "Kunjungi MotionPOS di stan #345 untuk demo langsung. Lihat interaksi karakter terbaru kami, integrasi perangkat keras, dan temui para pendiri. Diskon pameran eksklusif tersedia!",
+    type: "Konferensi Tatap Muka",
     animation: "waving"
   }
 ];
@@ -28,10 +28,10 @@ export default function EventsSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Events</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Connect and Learn With Us</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Acara</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Terhubung dan Belajar Bersama Kami</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We're active in the retail and tech communities. Join our webinars to learn from our experts or meet us in person at major industry events to see MotionPOS in action.
+              Kami aktif di komunitas ritel dan teknologi. Ikuti webinar kami untuk belajar dari para ahli kami atau temui kami secara langsung di acara industri besar untuk melihat MotionPOS beraksi.
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ export default function EventsSection() {
                     <div className="mt-4 flex justify-between items-center">
                       <span className="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded-full">{event.type}</span>
                       <Button variant="outline" asChild>
-                        <Link href="#contact">Register Now</Link>
+                        <Link href="#contact">Daftar Sekarang</Link>
                       </Button>
                     </div>
                   </CardContent>
