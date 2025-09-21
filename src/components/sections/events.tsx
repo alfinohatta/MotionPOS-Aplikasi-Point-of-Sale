@@ -1,7 +1,5 @@
-import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
 const events = [
@@ -36,21 +34,11 @@ export default function EventsSection() {
         </div>
         <div className="grid gap-8 max-w-4xl mx-auto py-12">
           {events.map((event) => {
-            const imageData = PlaceHolderImages.find(img => img.id === event.id);
             return (
               <Card key={event.title} className="grid md:grid-cols-3 overflow-hidden shadow-md">
-                {imageData && (
-                  <div className="md:col-span-1">
-                    <Image
-                      src={imageData.imageUrl}
-                      alt={event.title}
-                      width={600}
-                      height={400}
-                      data-ai-hint={imageData.imageHint}
-                      className="object-cover w-full h-full"
-                    />
+                  <div className="md:col-span-1 bg-muted flex items-center justify-center">
+                    <p className="text-muted-foreground">Image removed</p>
                   </div>
-                )}
                 <div className="md:col-span-2">
                   <CardContent className="p-6 flex flex-col justify-between h-full">
                     <div>

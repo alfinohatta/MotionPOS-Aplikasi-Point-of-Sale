@@ -4,7 +4,6 @@ import { useState } from 'react';
 import CharacterViewer from '@/components/3d/character-viewer';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardContent, CardTitle } from '@/components/ui/card';
-import { selectAnimation } from '@/ai/flows/dynamically-select-animation';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
@@ -21,28 +20,12 @@ export default function HomeSection() {
   const [isLoading, setIsLoading] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const handleOperation = async (label: string, description: string) => {
+  const handleOperation = async (label: string, animationName: string) => {
     setIsLoading(label);
-    try {
-      const result = await selectAnimation({ posOperationDescription: description });
-      if (result?.animationName) {
-        setAnimation(result.animationName);
-      } else {
-        throw new Error('AI did not return a valid animation name.');
-      }
-    } catch (error) {
-      console.error('Error selecting animation:', error);
-      toast({
-        title: 'Animation Error',
-        description: 'Could not get animation from AI. Playing a default animation.',
-        variant: 'destructive',
-      });
-      // Fallback animation on error
-      const fallbackAnim = posOperations.find(op => op.label === label)?.animation || 'error';
-      setAnimation(fallbackAnim);
-    } finally {
-      setIsLoading(null);
-    }
+    // Simulate a delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+    setAnimation(animationName);
+    setIsLoading(null);
   };
 
   return (
@@ -61,15 +44,15 @@ export default function HomeSection() {
             <div className="w-full max-w-md">
               <Card className="shadow-lg backdrop-blur-sm bg-card/80">
                 <CardHeader>
-                    <CardTitle>Try Our AI Animation Selector</CardTitle>
+                    <CardTitle>Try Our Animation Selector</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">Click an action to see our AI dynamically select an animation for the character.</p>
+                  <p className="text-sm text-muted-foreground mb-4">Click an action to see the character animation.</p>
                   <div className="grid grid-cols-2 gap-4">
                     {posOperations.map((op) => (
                       <Button 
                         key={op.label} 
-                        onClick={() => handleOperation(op.label, op.description)} 
+                        onClick={() => handleOperation(op.label, op.animation)} 
                         disabled={!!isLoading}
                         variant="secondary"
                       >

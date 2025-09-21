@@ -1,6 +1,4 @@
-import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const collections = [
   { id: 'collection_1', title: 'Boutique Retail', description: 'A sleek, modern POS terminal perfect for high-end fashion stores.' },
@@ -24,21 +22,13 @@ export default function CollectionsSection() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8 py-12">
           {collections.map((item) => {
-            const imageData = PlaceHolderImages.find(img => img.id === item.id);
             return (
               <Card key={item.id} className="overflow-hidden group">
                 <CardContent className="p-0">
                   <div className="relative">
-                    {imageData && (
-                      <Image
-                        src={imageData.imageUrl}
-                        alt={item.title}
-                        width={600}
-                        height={400}
-                        data-ai-hint={imageData.imageHint}
-                        className="object-cover w-full h-64 transition-transform duration-300 ease-in-out group-hover:scale-105"
-                      />
-                    )}
+                    <div className="w-full h-64 bg-muted flex items-center justify-center">
+                      <p className="text-muted-foreground">Image removed</p>
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <div className="absolute bottom-0 p-6">
                       <h3 className="text-2xl font-bold text-primary-foreground">{item.title}</h3>

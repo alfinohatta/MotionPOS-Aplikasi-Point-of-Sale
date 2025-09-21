@@ -1,12 +1,11 @@
-import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Users, Target, Eye, Zap } from 'lucide-react';
 
 const teamMembers = [
-  { name: 'Alex Hudson', role: 'CEO & Founder', avatar: 'https://picsum.photos/seed/201/100/100' },
-  { name: 'Ben Carter', role: 'Lead 3D Artist', avatar: 'https://picsum.photos/seed/202/100/100' },
-  { name: 'Chloe Davis', role: 'Head of Engineering', avatar: 'https://picsum.photos/seed/203/100/100' },
-  { name: 'David Evans', role: 'AI Specialist', avatar: 'https://picsum.photos/seed/204/100/100' },
+  { name: 'Alex Hudson', role: 'CEO & Founder' },
+  { name: 'Ben Carter', role: 'Lead 3D Artist' },
+  { name: 'Chloe Davis', role: 'Head of Engineering' },
+  { name: 'David Evans', role: 'AI Specialist' },
 ];
 
 export default function AboutSection() {
@@ -23,14 +22,9 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
-          <Image
-            src="https://picsum.photos/seed/101/800/600"
-            width="800"
-            height="600"
-            alt="Our Team"
-            data-ai-hint="team office"
-            className="mx-auto aspect-video overflow-hidden rounded-xl object-cover object-center sm:w-full lg:order-last"
-          />
+          <div className="w-full h-64 bg-muted rounded-xl flex items-center justify-center">
+            <p className="text-muted-foreground">Image removed</p>
+          </div>
           <div className="flex flex-col justify-center space-y-4">
             <ul className="grid gap-6">
               <li>
@@ -60,7 +54,9 @@ export default function AboutSection() {
             {teamMembers.map((member) => (
               <Card key={member.name} className="text-center border-0 shadow-none bg-transparent">
                 <CardContent className="flex flex-col items-center gap-4 pt-6">
-                  <Image src={member.avatar} alt={member.name} width={100} height={100} className="rounded-full" data-ai-hint="person portrait" />
+                  <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center">
+                    <Users className="w-12 h-12 text-muted-foreground" />
+                  </div>
                   <div>
                     <p className="text-lg font-semibold">{member.name}</p>
                     <p className="text-sm text-primary">{member.role}</p>

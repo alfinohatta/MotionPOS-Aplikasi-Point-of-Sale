@@ -1,6 +1,5 @@
-import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Users } from 'lucide-react';
 
 const testimonials = [
   {
@@ -38,23 +37,15 @@ export default function TestimonialsSection() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto py-12">
           {testimonials.map((testimonial) => {
-            const imageData = PlaceHolderImages.find(img => img.id === testimonial.id);
             return (
               <Card key={testimonial.name} className="flex flex-col justify-between shadow-lg">
                 <CardContent className="p-6">
                   <blockquote className="text-lg italic text-muted-foreground">"{testimonial.quote}"</blockquote>
                 </CardContent>
                 <div className="bg-muted/50 p-6 flex items-center gap-4 rounded-b-lg">
-                  {imageData && (
-                    <Image
-                      src={imageData.imageUrl}
-                      alt={testimonial.name}
-                      width={50}
-                      height={50}
-                      data-ai-hint={imageData.imageHint}
-                      className="rounded-full"
-                    />
-                  )}
+                    <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center">
+                        <Users className="w-6 h-6 text-muted-foreground" />
+                    </div>
                   <div>
                     <p className="font-semibold">{testimonial.name}</p>
                     <p className="text-sm text-muted-foreground">{testimonial.role}</p>
