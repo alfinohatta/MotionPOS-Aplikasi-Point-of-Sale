@@ -53,17 +53,12 @@ export default function LoginPage() {
     if (result?.error) {
       toast({
         title: 'Gagal Login',
-        description: result.error.message,
+        description: "Email atau password salah. Silakan coba lagi.",
         variant: 'destructive',
       });
-    } else {
-      toast({
-        title: 'Login Berhasil',
-        description: 'Anda akan diarahkan ke dashboard.',
-      });
-      // The redirect is now handled by the server action, but we can refresh to ensure state update
-      router.refresh();
     }
+    // Jika login berhasil, server action akan menangani redirect,
+    // jadi tidak perlu ada tindakan di sisi klien.
   }
 
   return (
