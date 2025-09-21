@@ -21,22 +21,13 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { useToast } from '@/hooks/use-toast';
 import { handleSignUp } from '@/app/actions/auth';
 import Logo from '@/components/common/logo';
 
 const formSchema = z.object({
-  fullName: z.string().min(2, { message: 'Nama harus memiliki setidaknya 2 karakter.' }),
   email: z.string().email({ message: 'Harap masukkan alamat email yang valid.' }),
   password: z.string().min(6, { message: 'Password harus memiliki setidaknya 6 karakter.' }),
-  role: z.string({ required_error: 'Harap pilih peran.' }),
 });
 
 export default function SignupPage() {
@@ -45,19 +36,15 @@ export default function SignupPage() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      fullName: '',
       email: '',
       password: '',
-      role: 'cashier'
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const formData = new FormData();
-    formData.append('fullName', values.fullName);
     formData.append('email', values.email);
     formData.append('password', values.password);
-    formData.append('role', values.role);
 
     // The server action will handle the redirect on success.
     // We only need to handle the error case here.
@@ -88,19 +75,6 @@ export default function SignupPage() {
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-               <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nama Lengkap</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Nama Anda" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
               <FormField
                 control={form.control}
                 name="email"
@@ -123,27 +97,6 @@ export default function SignupPage() {
                     <FormControl>
                       <Input type="password" placeholder="••••••••" {...field} />
                     </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Peran</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Pilih peran Anda" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="cashier">Kasir</SelectItem>
-                        <SelectItem value="admin">Admin</SelectItem>
-                      </SelectContent>
-                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
