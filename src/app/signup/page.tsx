@@ -51,21 +51,19 @@ export default function SignupPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
+    // The server action will handle the redirect on success.
+    // We only need to handle the error case here.
     const result = await handleSignUp(formData);
 
-    if (result.error) {
+    if (result?.error) {
       toast({
         title: 'Gagal Mendaftar',
         description: result.error.message,
         variant: 'destructive',
       });
-    } else {
-      toast({
-        title: 'Pendaftaran Berhasil',
-        description: 'Pendaftaran berhasil. Silakan login dengan akun Anda.',
-      });
-      router.push('/login');
     }
+    // No "else" block is needed because a successful sign-up will redirect,
+    // and this component will be unmounted.
   }
 
   return (
