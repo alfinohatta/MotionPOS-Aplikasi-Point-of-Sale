@@ -11,7 +11,6 @@ import CareersSection from "@/components/sections/careers";
 import ContactSection from "@/components/sections/contact";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import FloatingLogos from "@/components/3d/floating-logos";
 
 
 export default function Home() {
@@ -30,7 +29,6 @@ export default function Home() {
         <FaqSection />
         <CareersSection />
         <ContactSection />
-        <FloatingLogos />
       </main>
       <Footer />
     </>

@@ -1,6 +1,8 @@
+import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, Target, Eye, Zap } from 'lucide-react';
-import CharacterViewer from '@/components/3d/character-viewer';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
 
 const teamMembers = [
   { name: 'Alex Hudson', role: 'CEO & Visionaris' },
@@ -10,6 +12,8 @@ const teamMembers = [
 ];
 
 export default function AboutSection() {
+  const teamImage = PlaceHolderImages.find(p => p.id === 'team_photo');
+
   return (
     <section id="about" className="w-full py-12 md:py-24 lg:py-32 bg-secondary/20">
       <div className="container px-4 md:px-6">
@@ -23,9 +27,16 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 lg:grid-cols-2 lg:gap-12">
-          <div className="w-full h-64 md:h-96 bg-muted rounded-xl perspective-1000">
-            <CharacterViewer animationName="thinking" />
-          </div>
+          {teamImage && (
+            <Image
+              src={teamImage.imageUrl}
+              alt={teamImage.description}
+              width={800}
+              height={600}
+              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover"
+              data-ai-hint={teamImage.imageHint}
+            />
+          )}
           <div className="flex flex-col justify-center space-y-4">
             <ul className="grid gap-6">
               <li>
@@ -55,9 +66,14 @@ export default function AboutSection() {
             {teamMembers.map((member) => (
               <Card key={member.name} className="text-center border-0 shadow-none bg-transparent">
                 <CardContent className="flex flex-col items-center gap-4 pt-6">
-                  <div className="w-24 h-32 bg-muted rounded-full flex items-center justify-center animate-float">
-                    <CharacterViewer animationName="idle" />
-                  </div>
+                   <Image
+                      src={`https://picsum.photos/seed/${member.name}/100/100`}
+                      alt={`Avatar of ${member.name}`}
+                      width={100}
+                      height={100}
+                      className="rounded-full"
+                      data-ai-hint="person portrait"
+                    />
                   <div>
                     <p className="text-lg font-semibold">{member.name}</p>
                     <p className="text-sm text-primary">{member.role}</p>

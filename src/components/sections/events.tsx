@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import CharacterViewer from "@/components/3d/character-viewer";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const events = [
   {
@@ -10,7 +11,7 @@ const events = [
     title: "Webinar: Psikologi di Balik Pembayaran yang Menyenangkan",
     description: "Bergabunglah dengan Kepala Desain Interaksi kami, David Evans, saat ia membedah bagaimana umpan balik animasi dapat mengurangi kecemasan pelanggan dan meningkatkan kepuasan selama proses pembayaran.",
     type: "Webinar Online",
-    animation: "thinking"
+    imageId: "event_image_2"
   },
   {
     id: "event_conference_1",
@@ -18,7 +19,7 @@ const events = [
     title: "Pameran Dagang Ritel Inovatif 2024",
     description: "Kunjungi kami di stan #345 untuk demo langsung MotionPOS. Saksikan karakter AI terbaru kami, coba integrasi perangkat keras, dan temui langsung para pendiri. Diskon eksklusif tersedia di lokasi!",
     type: "Konferensi Tatap Muka",
-    animation: "waving"
+    imageId: "event_image_1"
   }
 ];
 
@@ -37,11 +38,21 @@ export default function EventsSection() {
         </div>
         <div className="grid gap-8 max-w-4xl mx-auto py-12">
           {events.map((event) => {
+            const placeholder = PlaceHolderImages.find(p => p.id === event.imageId);
             return (
               <Card key={event.title} className="grid md:grid-cols-3 overflow-hidden shadow-md">
-                  <div className="md:col-span-1 bg-muted flex items-center justify-center">
-                    <CharacterViewer animationName={event.animation} />
+                {placeholder && (
+                   <div className="md:col-span-1 bg-muted flex items-center justify-center">
+                    <Image
+                      src={placeholder.imageUrl}
+                      alt={placeholder.description}
+                      width={600}
+                      height={400}
+                      className="object-cover w-full h-full"
+                      data-ai-hint={placeholder.imageHint}
+                    />
                   </div>
+                )}
                 <div className="md:col-span-2">
                   <CardContent className="p-6 flex flex-col justify-between h-full">
                     <div>

@@ -1,11 +1,12 @@
+import Image from 'next/image';
 import { Card, CardContent } from "@/components/ui/card";
-import CharacterViewer from "@/components/3d/character-viewer";
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const collections = [
-  { id: 'collection_1', title: 'Butik Fashion Modern', description: 'Ciptakan pengalaman belanja mewah dengan terminal minimalis dan karakter elegan yang mencerminkan merek premium Anda. Ideal untuk toko pakaian, perhiasan, dan aksesori kelas atas.', animation: 'waving' },
-  { id: 'collection_2', title: 'Kafe & Kedai Kopi Sibuk', description: 'Percepat layanan selama jam sibuk dengan sistem berbasis tablet yang ringkas dan responsif. Karakter yang ceria akan menghibur pelanggan saat pesanan mereka sedang disiapkan.', animation: 'confirm' },
-  { id: 'collection_3', title: 'Restoran Fine Dining', description: 'Tingkatkan layanan di meja dengan perangkat genggam yang elegan untuk pemesanan dan pembayaran. Biarkan karakter kami menangani konfirmasi pembayaran sementara staf fokus pada keramahan.', animation: 'thinking' },
-  { id: 'collection_4', title: 'Toko Ritel & Swalayan', description: 'Berdayakan pelanggan dengan kios swalayan yang intuitif. Karakter pemandu kami membuat proses pembayaran mandiri menjadi lebih cepat, mudah, dan bebas dari kebingungan.', animation: 'idle' },
+  { id: 'collection_1', title: 'Butik Fashion Modern', description: 'Ciptakan pengalaman belanja mewah dengan terminal minimalis dan karakter elegan yang mencerminkan merek premium Anda. Ideal untuk toko pakaian, perhiasan, dan aksesori kelas atas.' },
+  { id: 'collection_2', title: 'Kafe & Kedai Kopi Sibuk', description: 'Percepat layanan selama jam sibuk dengan sistem berbasis tablet yang ringkas dan responsif. Karakter yang ceria akan menghibur pelanggan saat pesanan mereka sedang disiapkan.' },
+  { id: 'collection_3', title: 'Restoran Fine Dining', description: 'Tingkatkan layanan di meja dengan perangkat genggam yang elegan untuk pemesanan dan pembayaran. Biarkan karakter kami menangani konfirmasi pembayaran sementara staf fokus pada keramahan.' },
+  { id: 'collection_4', title: 'Toko Ritel & Swalayan', description: 'Berdayakan pelanggan dengan kios swalayan yang intuitif. Karakter pemandu kami membuat proses pembayaran mandiri menjadi lebih cepat, mudah, dan bebas dari kebingungan.' },
 ];
 
 export default function CollectionsSection() {
@@ -23,13 +24,21 @@ export default function CollectionsSection() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6 lg:gap-8 py-12">
           {collections.map((item) => {
+            const placeholder = PlaceHolderImages.find(p => p.id === item.id);
             return (
               <Card key={item.id} className="overflow-hidden group">
                 <CardContent className="p-0">
                   <div className="relative">
-                    <div className="w-full h-64 bg-muted flex items-center justify-center">
-                      <CharacterViewer animationName={item.animation} />
-                    </div>
+                    {placeholder && (
+                        <Image
+                          src={placeholder.imageUrl}
+                          alt={placeholder.description}
+                          width={600}
+                          height={400}
+                          className="w-full h-64 object-cover"
+                          data-ai-hint={placeholder.imageHint}
+                        />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <div className="absolute bottom-0 p-6">
                       <h3 className="text-2xl font-bold text-primary-foreground">{item.title}</h3>
