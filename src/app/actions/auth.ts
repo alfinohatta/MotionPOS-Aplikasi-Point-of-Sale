@@ -8,15 +8,14 @@ export async function handleSignUp(formData: FormData) {
   const supabase = createClient();
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
-  const fullName = formData.get('fullName') as string;
-  const role = formData.get('role') as string;
 
   // 1. Buat pengguna di sistem Supabase Auth.
+  // Opsi `email_confirm: true` akan langsung mengaktifkan akun.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      email_confirm: true, // Anggap email sudah terkonfirmasi untuk pengembangan
+      email_confirm: true,
     },
   });
 
@@ -30,21 +29,7 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: errorMessage } };
   }
 
-  // 2. Simpan informasi profil tambahan ke tabel public.users kustom Anda.
-  // PENTING: Kita tidak memasukkan user_id karena tipe datanya tidak cocok.
-  // Kita akan mengandalkan email sebagai kunci untuk menghubungkan jika diperlukan.
-  const { error: profileError } = await supabase
-    .from('users')
-    .insert([{ full_name: fullName, email: email, role: role }]);
-
-  if (profileError) {
-    console.error('Error creating user profile:', profileError.message);
-    // Jika profil gagal dibuat, kita harus menghapus pengguna auth yang baru dibuat untuk konsistensi.
-    await supabase.auth.admin.deleteUser(authData.user.id);
-    return { error: { message: 'Gagal menyimpan profil pengguna: ' + profileError.message } };
-  }
-
-  // 3. Langsung lakukan sign in untuk membuat sesi.
+  // 2. Langsung lakukan sign in untuk membuat sesi.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -56,7 +41,7 @@ export async function handleSignUp(formData: FormData) {
     redirect('/login?message=Registrasi berhasil. Silakan login.');
   }
 
-  // 4. Revalidasi path dan arahkan ke dashboard.
+  // 3. Revalidasi path dan arahkan ke dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
