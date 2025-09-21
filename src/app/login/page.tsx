@@ -46,8 +46,8 @@ export default function LoginPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
-    // The server action will handle the redirect on success.
-    // We only need to handle the error case here.
+    // Server action `handleSignIn` akan melakukan redirect di sisi server.
+    // Kita hanya perlu menangani kasus error di sini.
     const result = await handleSignIn(formData);
 
     if (result?.error) {
@@ -57,6 +57,8 @@ export default function LoginPage() {
         variant: 'destructive',
       });
     }
+    // Tidak ada tindakan lain yang diperlukan di sisi klien jika berhasil,
+    // karena server akan menangani pengalihan.
   }
 
   return (
