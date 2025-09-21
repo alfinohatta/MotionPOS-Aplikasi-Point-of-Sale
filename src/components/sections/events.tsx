@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import CharacterViewer from "@/components/3d/character-viewer";
 
 const events = [
   {
@@ -8,14 +9,16 @@ const events = [
     date: "October 26, 2024",
     title: "Webinar: The Psychology of Engaging Checkout",
     description: "Our Head of Interaction Design, David Evans, explores how micro-interactions and animated feedback can reduce friction and improve customer sentiment during the payment process.",
-    type: "Online Webinar"
+    type: "Online Webinar",
+    animation: "thinking"
   },
   {
     id: "event_conference_1",
     date: "November 12-14, 2024",
     title: "Global RetailTech Expo 2024",
     description: "Visit MotionPOS at booth #345 for a hands-on demo. See our latest character interactions, hardware integrations, and meet the founders. Exclusive show discounts available!",
-    type: "In-Person Conference"
+    type: "In-Person Conference",
+    animation: "waving"
   }
 ];
 
@@ -37,7 +40,7 @@ export default function EventsSection() {
             return (
               <Card key={event.title} className="grid md:grid-cols-3 overflow-hidden shadow-md">
                   <div className="md:col-span-1 bg-muted flex items-center justify-center">
-                    <p className="text-muted-foreground">Event placeholder</p>
+                    <CharacterViewer animationName={event.animation} />
                   </div>
                 <div className="md:col-span-2">
                   <CardContent className="p-6 flex flex-col justify-between h-full">

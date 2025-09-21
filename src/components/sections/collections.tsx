@@ -1,10 +1,11 @@
 import { Card, CardContent } from "@/components/ui/card";
+import CharacterViewer from "@/components/3d/character-viewer";
 
 const collections = [
-  { id: 'collection_1', title: 'The Modern Boutique', description: 'A minimalist setup with a crisp, high-definition display. Perfect for fashion and luxury brands where aesthetics are as important as the transaction itself.' },
-  { id: 'collection_2', title: 'The Bustling Cafe', description: 'A compact, durable tablet-based system designed for speed and high-volume. Keep the queue moving and serve more customers with a smile, animated or otherwise.' },
-  { id: 'collection_3', title: 'The Gourmet Restaurant', description: 'An elegant, handheld solution for tableside ordering and payment. Enhance server mobility, reduce order errors, and turn tables faster during peak hours.' },
-  { id: 'collection_4', title: 'The Neighborhood Grocer', description: 'A user-friendly, robust self-service kiosk. Empower your customers with a quick and easy checkout process, freeing up staff to provide more personalized service elsewhere.' },
+  { id: 'collection_1', title: 'The Modern Boutique', description: 'A minimalist setup with a crisp, high-definition display. Perfect for fashion and luxury brands where aesthetics are as important as the transaction itself.', animation: 'waving' },
+  { id: 'collection_2', title: 'The Bustling Cafe', description: 'A compact, durable tablet-based system designed for speed and high-volume. Keep the queue moving and serve more customers with a smile, animated or otherwise.', animation: 'confirm' },
+  { id: 'collection_3', title: 'The Gourmet Restaurant', description: 'An elegant, handheld solution for tableside ordering and payment. Enhance server mobility, reduce order errors, and turn tables faster during peak hours.', animation: 'thinking' },
+  { id: 'collection_4', title: 'The Neighborhood Grocer', description: 'A user-friendly, robust self-service kiosk. Empower your customers with a quick and easy checkout process, freeing up staff to provide more personalized service elsewhere.', animation: 'idle' },
 ];
 
 export default function CollectionsSection() {
@@ -27,7 +28,7 @@ export default function CollectionsSection() {
                 <CardContent className="p-0">
                   <div className="relative">
                     <div className="w-full h-64 bg-muted flex items-center justify-center">
-                      <p className="text-muted-foreground">Placeholder for a {item.title} POS setup</p>
+                      <CharacterViewer animationName={item.animation} />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <div className="absolute bottom-0 p-6">
