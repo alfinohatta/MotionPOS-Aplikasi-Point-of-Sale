@@ -30,7 +30,6 @@ export async function handleSignUp(formData: FormData) {
   }
 
   // 2. Langsung lakukan sign in untuk membuat sesi.
-  // Ini adalah perbaikan dari kesalahan sebelumnya.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
