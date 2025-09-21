@@ -53,7 +53,7 @@ export default function LoginPage() {
     if (result?.error) {
       toast({
         title: 'Gagal Login',
-        description: "Email atau password salah. Silakan coba lagi.",
+        description: "Email atau password yang Anda masukkan salah. Silakan coba lagi.",
         variant: 'destructive',
       });
     }
