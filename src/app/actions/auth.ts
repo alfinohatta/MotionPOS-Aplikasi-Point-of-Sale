@@ -38,6 +38,9 @@ export async function handleSignUp(formData: FormData) {
     full_name: fullName,
     email: email,
     role: role,
+    // password_hash is no longer needed as Supabase Auth handles it.
+    // If the column is NOT NULL, you may need to adjust your schema or provide a dummy value.
+    // Assuming the column is nullable or has a default for this to work.
   });
 
   if (insertError) {
