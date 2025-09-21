@@ -22,11 +22,12 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: 'Pengguna dengan email ini sudah terdaftar.' } };
   }
   
-  if (existingUserError && existingUserError.code !== 'PGRST116') { // PGRST116: no rows found
+  // PGRST116 means no rows were found, which is what we want. Any other error is a problem.
+  if (existingUserError && existingUserError.code !== 'PGRST116') {
     console.error('Error checking for existing user:', existingUserError);
     return { error: { message: 'Gagal memeriksa pengguna.' } };
   }
-
+  
   // Use Supabase Auth to create the user for session management
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
@@ -35,7 +36,14 @@ export async function handleSignUp(formData: FormData) {
 
   if (authError) {
     console.error('Supabase Auth sign up error:', authError.message);
-    return { error: { message: authError.message || 'Gagal mendaftarkan pengguna.' } };
+    // Provide a more user-friendly message
+    if (authError.message.includes('rate limit')) {
+        return { error: { message: 'Terlalu banyak permintaan. Silakan coba lagi nanti.' } };
+    }
+     if (authError.message.includes('already registered')) {
+        return { error: { message: 'Pengguna dengan email ini sudah terdaftar.' } };
+    }
+    return { error: { message: 'Gagal mendaftarkan pengguna: ' + authError.message } };
   }
 
   if (!authData.user) {
@@ -47,8 +55,8 @@ export async function handleSignUp(formData: FormData) {
 
   // Now, insert into the public.users table
   const { error: insertError } = await supabase.from('users').insert({
-    // Using Supabase Auth user ID is not possible as public.users.user_id is an integer.
-    // This insert is for application-level logic.
+    // We don't use the user_id from auth.users as it's a UUID and the table expects an integer.
+    // The table will auto-increment the user_id.
     full_name: fullName,
     email: email,
     password_hash: passwordHash,
@@ -57,13 +65,12 @@ export async function handleSignUp(formData: FormData) {
 
   if (insertError) {
     console.error('Error inserting into public.users:', insertError.message);
-    // Optional: Clean up the user from auth.users if the public insert fails
+    // IMPORTANT: Clean up the user from auth.users if the public insert fails to prevent orphans
     await supabase.auth.admin.deleteUser(authData.user.id);
     return { error: { message: 'Gagal menyimpan detail pengguna.' } };
   }
 
-  revalidatePath('/', 'layout');
-  // Don't redirect here, let the user log in after signing up.
+  // Do not redirect here, let the user log in after signing up.
   return { error: null };
 }
 
@@ -72,7 +79,9 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // We sign in with Supabase Auth to establish a session
+  // We sign in with Supabase Auth to establish a session.
+  // This is the correct way to handle login. Supabase will internally
+  // verify the password against its own hash. We don't need to manually check.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
