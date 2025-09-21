@@ -12,7 +12,8 @@ export async function handleSignUp(formData: FormData) {
   const fullName = formData.get('fullName') as string;
   const role = formData.get('role') as string;
 
-  // 1. Use Supabase Auth to create the user for session management
+  // 1. Create the user in Supabase Auth for session management.
+  // This is the single source of truth for authentication.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
@@ -25,6 +26,7 @@ export async function handleSignUp(formData: FormData) {
     if (authError.message.includes('already registered')) {
         return { error: { message: 'Pengguna dengan email ini sudah terdaftar.' } };
     }
+    // Supabase often reports generic issues as "Invalid email" during sign up if something is wrong server-side.
     return { error: { message: 'Gagal mendaftarkan pengguna: ' + authError.message } };
   }
 
@@ -32,35 +34,38 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: 'Gagal membuat pengguna di Supabase Auth.' } };
   }
   
-  // 2. Hash the password for the public.users table
+  // 2. Hash the password for the public.users table to match your schema requirement.
   const passwordHash = await bcrypt.hash(password, 10);
 
-  // 3. Insert into the public.users table
+  // 3. Insert user profile data into the public.users table.
+  // Note: This does not store the Supabase auth user ID, which might be a design consideration for later.
+  // Your `users` table has an auto-incrementing integer `user_id`, not a UUID.
   const { error: insertError } = await supabase.from('users').insert({
     full_name: fullName,
     email: email,
-    password_hash: passwordHash,
+    password_hash: passwordHash, // Storing the hash as per your schema
     role: role,
   });
 
   if (insertError) {
-    // If inserting into public.users fails, delete the auth user to keep things clean.
+    // If inserting into public.users fails, we should delete the auth user to keep things clean.
+    // This requires admin privileges. We'll use the service_role key for this.
     await supabase.auth.admin.deleteUser(authData.user.id);
     return { error: { message: 'Gagal menyimpan detail pengguna: ' + insertError.message } };
   }
 
-  // 4. Sign in the new user to create a session immediately after successful registration
+  // 4. Sign in the new user immediately to create a session.
   const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
   });
 
   if (signInError) {
-      // This should ideally not happen if signUp was successful, but handle it just in case.
+      // This is unlikely but possible.
       return { error: { message: 'Gagal untuk login setelah registrasi. Silakan coba login manual.' } };
   }
 
-  // 5. Revalidate and redirect to dashboard
+  // 5. Revalidate and redirect to dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
@@ -70,6 +75,8 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
+  // We only need to use the standard Supabase sign-in method.
+  // It will handle password verification securely on its own.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
