@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Users } from 'lucide-react';
+import CharacterViewer from "@/components/3d/character-viewer";
 
 const testimonials = [
   {
@@ -43,8 +43,8 @@ export default function TestimonialsSection() {
                   <blockquote className="text-lg italic text-muted-foreground">"{testimonial.quote}"</blockquote>
                 </CardContent>
                 <div className="bg-muted/50 p-6 flex items-center gap-4 rounded-b-lg">
-                    <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center">
-                        <Users className="w-6 h-6 text-muted-foreground" />
+                    <div className="w-16 h-16 bg-muted rounded-full overflow-hidden">
+                        <CharacterViewer animationName="waving" />
                     </div>
                   <div>
                     <p className="font-semibold">{testimonial.name}</p>

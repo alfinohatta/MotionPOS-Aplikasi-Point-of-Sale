@@ -55,8 +55,8 @@ export default function AboutSection() {
             {teamMembers.map((member) => (
               <Card key={member.name} className="text-center border-0 shadow-none bg-transparent">
                 <CardContent className="flex flex-col items-center gap-4 pt-6">
-                  <div className="w-24 h-24 bg-muted rounded-full flex items-center justify-center animate-float">
-                    <Users className="w-12 h-12 text-muted-foreground" />
+                  <div className="w-24 h-32 bg-muted rounded-full flex items-center justify-center animate-float">
+                    <CharacterViewer animationName="idle" />
                   </div>
                   <div>
                     <p className="text-lg font-semibold">{member.name}</p>
