@@ -48,17 +48,17 @@ export default function LoginPage() {
     formData.append('email', values.email);
     formData.append('password', values.password);
 
+    // The handleSignIn server action will handle the redirect on success.
+    // We only need to handle the error case here.
     const result = await handleSignIn(formData);
 
     if (result?.error) {
       toast({
         title: 'Gagal Login',
-        description: "Email atau password yang Anda masukkan salah. Silakan coba lagi.",
+        description: result.error.message,
         variant: 'destructive',
       });
     }
-    // Jika login berhasil, server action akan menangani redirect,
-    // jadi tidak perlu ada tindakan di sisi klien.
   }
 
   return (

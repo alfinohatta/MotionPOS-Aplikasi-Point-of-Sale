@@ -62,7 +62,7 @@ export default function SignupPage() {
     } else {
       toast({
         title: 'Pendaftaran Berhasil',
-        description: 'Silakan cek email Anda untuk verifikasi.',
+        description: 'Silakan login dengan akun yang baru Anda buat.',
       });
       router.push('/login');
     }
