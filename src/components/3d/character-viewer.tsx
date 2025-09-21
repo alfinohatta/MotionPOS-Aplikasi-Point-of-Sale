@@ -44,16 +44,28 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
     controls.enableRotate = false;
     controls.target.set(0, 1, 0);
     controls.update();
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.2));
     
-    scene.add(new THREE.HemisphereLight(0xffffbb, 0x080820, 1.5));
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
-    directionalLight.position.set(1, 4, 3);
-    directionalLight.castShadow = true;
-    directionalLight.shadow.mapSize.width = 2048;
-    directionalLight.shadow.mapSize.height = 2048;
-    directionalLight.shadow.camera.near = 0.5;
-    directionalLight.shadow.camera.far = 50;
-    scene.add(directionalLight);
+    // Key light
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    keyLight.position.set(2, 3, 2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    keyLight.shadow.camera.near = 0.5;
+    keyLight.shadow.camera.far = 50;
+    scene.add(keyLight);
+    
+    // Fill light
+    const fillLight = new THREE.DirectionalLight(0xccddff, 0.8);
+    fillLight.position.set(-2, 1, 1);
+    scene.add(fillLight);
+    
+    // Back light
+    const backLight = new THREE.DirectionalLight(0xffaaff, 0.5);
+    backLight.position.set(0, 2, -3);
+    scene.add(backLight);
     
     let mixer: THREE.AnimationMixer | null = null;
     const actions: { [key: string]: THREE.AnimationAction } = {};
@@ -90,7 +102,7 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
     
     const floor = new THREE.Mesh(
         new THREE.PlaneGeometry(10, 10),
-        new THREE.ShadowMaterial({ opacity: 0.2 })
+        new THREE.ShadowMaterial({ opacity: 0.3 })
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -1;
