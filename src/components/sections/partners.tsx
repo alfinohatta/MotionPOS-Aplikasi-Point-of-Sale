@@ -7,7 +7,7 @@ const partners = [
   "QuickBooks",
   "Mailchimp",
   "Xero",
-  "Google Analytics",
+  "Google",
   "Square"
 ];
 
@@ -17,10 +17,10 @@ export default function PartnersSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Our Partners</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Plays Well With Others</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Integrations</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Connect Your Entire Workflow</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              MotionPOS integrates seamlessly with the tools and services you already use to run your business.
+              MotionPOS is built to be the hub of your retail operation, not another silo. We integrate seamlessly with the leading payment processors, e-commerce platforms, and accounting software you already depend on to run your business efficiently.
             </p>
           </div>
         </div>

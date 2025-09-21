@@ -8,13 +8,13 @@ const pricingTiers = [
     name: "Starter",
     price: "$49",
     period: "/month",
-    description: "For small businesses and startups just getting off the ground.",
+    description: "Perfect for new businesses or single-location shops getting started.",
     features: [
       "1 Register License",
       "Core POS Features",
-      "Character (Idle/Confirm)",
-      "Basic Reporting",
-      "Community Support"
+      "Standard Character Animations",
+      "Sales Analytics Dashboard",
+      "Community & Email Support"
     ],
     isPopular: false,
   },
@@ -22,13 +22,13 @@ const pricingTiers = [
     name: "Pro",
     price: "$99",
     period: "/month",
-    description: "For growing businesses that need more power and customization.",
+    description: "The complete solution for growing businesses that need more power.",
     features: [
       "Up to 3 Registers",
-      "All Starter Features",
-      "Full Character Animations",
-      "Advanced Reporting",
-      "Email & Chat Support"
+      "Everything in Starter, plus:",
+      "Advanced Inventory Management",
+      "Customer Loyalty Tools",
+      "Priority Email & Chat Support"
     ],
     isPopular: true,
   },
@@ -36,13 +36,13 @@ const pricingTiers = [
     name: "Enterprise",
     price: "Custom",
     period: "",
-    description: "For large-scale operations with unique requirements.",
+    description: "Tailor-made for multi-location businesses and franchises.",
     features: [
-      "Unlimited Registers",
-      "All Pro Features",
-      "Custom Character Design",
-      "API Access & Integrations",
-      "Dedicated Account Manager"
+      "Unlimited Registers & Locations",
+      "Everything in Pro, plus:",
+      "Custom Character & Animation Design",
+      "Full API Access & Custom Integrations",
+      "Dedicated Account Manager & SLA"
     ],
     isPopular: false,
   }
@@ -55,9 +55,9 @@ export default function PricingSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Pricing</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Simple, Transparent Pricing</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Find the Perfect Fit for Your Business</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Choose the plan that's right for your business. No hidden fees, no surprises.
+              We offer simple, transparent pricing that scales with you. Choose the plan that meets your needs today, and know that we'll be here to support you as you grow. No hidden fees, no long-term contracts.
             </p>
           </div>
         </div>
@@ -78,8 +78,8 @@ export default function PricingSection() {
               <CardContent className="flex-grow">
                 <ul className="space-y-3">
                   {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2">
-                      <Check className="w-5 h-5 text-primary" />
+                    <li key={feature} className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
                       <span className="text-muted-foreground">{feature}</span>
                     </li>
                   ))}
@@ -87,7 +87,7 @@ export default function PricingSection() {
               </CardContent>
               <CardFooter>
                 <Button asChild className="w-full" variant={tier.isPopular ? "default" : "outline"}>
-                  <Link href="#contact">{tier.name === "Enterprise" ? "Contact Us" : "Get Started"}</Link>
+                  <Link href="#contact">{tier.name === "Enterprise" ? "Contact Sales" : "Get Started"}</Link>
                 </Button>
               </CardFooter>
             </Card>

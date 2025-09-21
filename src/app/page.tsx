@@ -15,11 +15,11 @@ export default function Home() {
     <div className="flex flex-col min-h-[100dvh]">
       <main className="flex-1">
         <HomeSection />
-        <AboutSection />
         <ServicesSection />
         <CollectionsSection />
-        <PricingSection />
         <TestimonialsSection />
+        <PricingSection />
+        <AboutSection />
         <PartnersSection />
         <EventsSection />
         <FaqSection />

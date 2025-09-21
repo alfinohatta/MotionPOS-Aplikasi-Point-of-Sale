@@ -1,10 +1,10 @@
 import { Card, CardContent } from "@/components/ui/card";
 
 const collections = [
-  { id: 'collection_1', title: 'Boutique Retail', description: 'A sleek, modern POS terminal perfect for high-end fashion stores.' },
-  { id: 'collection_2', title: 'Cafe & Bakery', description: 'A fast, tablet-based system to keep the line moving during the morning rush.' },
-  { id: 'collection_3', title: 'Restaurant Dining', description: 'Handheld devices for tableside ordering and payment, improving efficiency.' },
-  { id: 'collection_4', title: 'Grocery & Supermarket', description: 'Robust self-service kiosks that empower customers and reduce wait times.' },
+  { id: 'collection_1', title: 'The Modern Boutique', description: 'A minimalist setup with a crisp, high-definition display. Perfect for fashion and luxury brands where aesthetics are as important as the transaction itself.' },
+  { id: 'collection_2', title: 'The Bustling Cafe', description: 'A compact, durable tablet-based system designed for speed and high-volume. Keep the queue moving and serve more customers with a smile, animated or otherwise.' },
+  { id: 'collection_3', title: 'The Gourmet Restaurant', description: 'An elegant, handheld solution for tableside ordering and payment. Enhance server mobility, reduce order errors, and turn tables faster during peak hours.' },
+  { id: 'collection_4', title: 'The Neighborhood Grocer', description: 'A user-friendly, robust self-service kiosk. Empower your customers with a quick and easy checkout process, freeing up staff to provide more personalized service elsewhere.' },
 ];
 
 export default function CollectionsSection() {
@@ -13,10 +13,10 @@ export default function CollectionsSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Collections</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Tailored for Your Business</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Use Cases</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Designed for Every Countertop</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Explore our versatile POS setups, designed to integrate perfectly into any business environment. From chic boutiques to bustling cafes, MotionPOS adapts to your needs.
+              MotionPOS is not a one-size-fits-all solution. We've crafted tailored experiences that seamlessly blend into your specific business environment. See how our versatile platform adapts to various retail and hospitality scenarios, enhancing both function and form.
             </p>
           </div>
         </div>
@@ -27,7 +27,7 @@ export default function CollectionsSection() {
                 <CardContent className="p-0">
                   <div className="relative">
                     <div className="w-full h-64 bg-muted flex items-center justify-center">
-                      <p className="text-muted-foreground">Image removed</p>
+                      <p className="text-muted-foreground">Placeholder for a {item.title} POS setup</p>
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                     <div className="absolute bottom-0 p-6">

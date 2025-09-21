@@ -4,18 +4,18 @@ import Link from 'next/link';
 
 const events = [
   {
-    id: "event_image_1",
+    id: "event_webinar_1",
     date: "October 26, 2024",
-    title: "Webinar: The Future of Interactive Retail",
-    description: "Join our CEO Alex Hudson for a deep dive into how AI and 3D are transforming the customer experience in-store and online.",
-    type: "Webinar"
+    title: "Webinar: The Psychology of Engaging Checkout",
+    description: "Our Head of Interaction Design, David Evans, explores how micro-interactions and animated feedback can reduce friction and improve customer sentiment during the payment process.",
+    type: "Online Webinar"
   },
   {
-    id: "event_image_2",
+    id: "event_conference_1",
     date: "November 12-14, 2024",
-    title: "RetailTech Expo 2024",
-    description: "Visit our booth (#345) at the year's biggest retail technology conference. See live demos and meet the team!",
-    type: "Conference"
+    title: "Global RetailTech Expo 2024",
+    description: "Visit MotionPOS at booth #345 for a hands-on demo. See our latest character interactions, hardware integrations, and meet the founders. Exclusive show discounts available!",
+    type: "In-Person Conference"
   }
 ];
 
@@ -26,9 +26,9 @@ export default function EventsSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Events</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Join Us</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Connect and Learn With Us</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Connect with us at upcoming industry events and webinars.
+              We're active in the retail and tech communities. Join our webinars to learn from our experts or meet us in person at major industry events to see MotionPOS in action.
             </p>
           </div>
         </div>
@@ -37,7 +37,7 @@ export default function EventsSection() {
             return (
               <Card key={event.title} className="grid md:grid-cols-3 overflow-hidden shadow-md">
                   <div className="md:col-span-1 bg-muted flex items-center justify-center">
-                    <p className="text-muted-foreground">Image removed</p>
+                    <p className="text-muted-foreground">Event placeholder</p>
                   </div>
                 <div className="md:col-span-2">
                   <CardContent className="p-6 flex flex-col justify-between h-full">
@@ -49,7 +49,7 @@ export default function EventsSection() {
                     <div className="mt-4 flex justify-between items-center">
                       <span className="text-xs font-semibold bg-primary/10 text-primary px-2 py-1 rounded-full">{event.type}</span>
                       <Button variant="outline" asChild>
-                        <Link href="#">Learn More</Link>
+                        <Link href="#contact">Register Now</Link>
                       </Button>
                     </div>
                   </CardContent>

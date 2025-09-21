@@ -14,7 +14,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email address." }),
-  message: z.string().min(10, { message: "Message must be at least 10 characters." }),
+  message: z.string().min(10, { message: "Your message should be at least 10 characters." }),
 });
 
 export default function ContactSection() {
@@ -31,8 +31,8 @@ export default function ContactSection() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. We'll get back to you shortly.",
+      title: "Message Received!",
+      description: "Thank you for your interest. We've received your message and will be in touch within one business day.",
     });
     form.reset();
   }
@@ -42,10 +42,10 @@ export default function ContactSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Contact</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Get in Touch</h2>
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Contact Us</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Let's Start a Conversation</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Whether you have a question about features, pricing, or anything else, our team is ready to answer all your questions.
+              Curious about how MotionPOS can transform your business? Or perhaps you have a specific question for our team. We're here to provide answers and guide you toward the perfect solution. Reach out today.
             </p>
           </div>
         </div>
@@ -55,8 +55,8 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <Mail className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Email</h3>
-                    <p className="text-muted-foreground">General Inquiries</p>
+                    <h3 className="text-lg font-semibold">Email Us</h3>
+                    <p className="text-muted-foreground">For demos, sales, and general inquiries.</p>
                     <a href="mailto:hello@motionpos.com" className="text-primary hover:underline">hello@motionpos.com</a>
                   </div>
                 </CardContent>
@@ -65,9 +65,9 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <Phone className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Phone</h3>
-                    <p className="text-muted-foreground">Sales & Support</p>
-                    <a href="tel:+1234567890" className="text-primary hover:underline">+1 (234) 567-890</a>
+                    <h3 className="text-lg font-semibold">Call Us</h3>
+                    <p className="text-muted-foreground">For urgent support or direct sales questions.</p>
+                    <a href="tel:+18005550199" className="text-primary hover:underline">+1 (800) 555-0199</a>
                   </div>
                 </CardContent>
               </Card>
@@ -75,9 +75,9 @@ export default function ContactSection() {
                 <CardContent className="p-6 flex items-start gap-4">
                   <MapPin className="h-8 w-8 text-primary mt-1" />
                   <div>
-                    <h3 className="text-lg font-semibold">Office</h3>
-                    <p className="text-muted-foreground">123 Innovation Drive</p>
-                    <p className="text-muted-foreground">Tech City, TX 54321</p>
+                    <h3 className="text-lg font-semibold">Our Headquarters</h3>
+                    <p className="text-muted-foreground">123 Animation Avenue</p>
+                    <p className="text-muted-foreground">Creativity City, CA 90210</p>
                   </div>
                 </CardContent>
               </Card>
@@ -92,7 +92,7 @@ export default function ContactSection() {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Name</FormLabel>
+                          <FormLabel>Full Name</FormLabel>
                           <FormControl>
                             <Input placeholder="Your Name" {...field} />
                           </FormControl>
@@ -105,7 +105,7 @@ export default function ContactSection() {
                       name="email"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Email</FormLabel>
+                          <FormLabel>Email Address</FormLabel>
                           <FormControl>
                             <Input placeholder="your.email@example.com" {...field} />
                           </FormControl>
@@ -118,9 +118,9 @@ export default function ContactSection() {
                       name="message"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Message</FormLabel>
+                          <FormLabel>Your Message</FormLabel>
                           <FormControl>
-                            <Textarea placeholder="How can we help you?" {...field} rows={6} />
+                            <Textarea placeholder="Tell us how we can help..." {...field} rows={6} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

@@ -5,28 +5,28 @@ import Link from "next/link";
 
 const jobOpenings = [
   {
-    title: "Senior React Developer",
+    title: "Senior Frontend Engineer (React)",
     location: "Remote",
     department: "Engineering",
-    description: "We're looking for an experienced React developer to help build the future of our interactive UI and push the boundaries of web technology."
+    description: "Architect the user-facing experience of MotionPOS. You will take the lead on developing new features, optimizing performance, and ensuring our UI is as delightful as our characters."
   },
   {
-    title: "3D Generalist / Animator",
+    title: "Technical 3D Animator",
     location: "Remote",
     department: "Creative",
-    description: "A creative professional skilled in 3D modeling, texturing, and animation to expand our library of characters and interactive assets."
+    description: "Bridge the gap between art and code. You'll be responsible for rigging, skinning, and implementing character animations within our real-time web environment, ensuring they are expressive and performant."
   },
   {
-    title: "AI/ML Engineer",
+    title: "DevOps & Infrastructure Engineer",
     location: "New York, NY",
-    department: "AI Research",
-    description: "Join our AI team to improve and innovate on the models that power our character's dynamic interactions and behaviors."
+    department: "Engineering",
+    description: "Build and maintain the backbone of MotionPOS. You will manage our cloud infrastructure, CI/CD pipelines, and ensure our systems are scalable, reliable, and secure for a global user base."
   },
   {
-    title: "Product Marketing Manager",
+    title: "Customer Success Manager",
     location: "Remote",
-    department: "Marketing",
-    description: "Tell the story of MotionPOS to the world. We're seeking a passionate marketer to drive our go-to-market strategy."
+    department: "Sales & Support",
+    description: "Be the primary advocate for our clients. You'll onboard new businesses, provide proactive support, and gather feedback to help shape the future of our product and ensure customer loyalty."
   }
 ];
 
@@ -37,9 +37,9 @@ export default function CareersSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Careers</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Join Our Mission</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Build the Future of Commerce With Us</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              We're a passionate team of innovators, creators, and problem-solvers. If you're excited about shaping the future of retail technology, we'd love to hear from you.
+              We are a collective of dreamers and builders united by a single mission. If you're driven by the challenge of solving complex problems with creative solutions and want to make a tangible impact on how businesses and customers interact, your journey could start here.
             </p>
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function CareersSection() {
               </CardContent>
               <CardFooter>
                 <Button asChild variant="outline">
-                  <Link href="#">Apply Now</Link>
+                  <Link href="#contact">Apply Now</Link>
                 </Button>
               </CardFooter>
             </Card>

@@ -7,24 +7,24 @@ import {
 
 const faqs = [
   {
-    question: "What kind of hardware do I need for MotionPOS?",
-    answer: "MotionPOS is a web-based application that runs on any modern device with a web browser, including desktops, laptops, tablets, and smartphones. For a full retail setup, you can connect standard receipt printers, barcode scanners, and card readers that are compatible with your device."
+    question: "What specific hardware is compatible with MotionPOS?",
+    answer: "MotionPOS is a web-based application and works on any device with a modern browser. For peripherals, it seamlessly integrates with most USB or Bluetooth receipt printers (like Star Micronics or Epson), barcode scanners (from brands like Zebra or Honeywell), and payment terminals that support web-based integrations, such as Stripe Terminal or Square Terminal."
   },
   {
-    question: "Can I customize the 3D character?",
-    answer: "Yes! Our Enterprise plan includes options for custom character design and branding to perfectly match your company's identity. Our Pro plan gives you access to a library of pre-made characters to choose from."
+    question: "Can I customize the character animations, not just the model?",
+    answer: "Yes. Our Enterprise plan offers fully custom animation services. You can define specific gestures for events like large sales, refunds, or even specific items being scanned. We'll work with you to create a unique animation set that reflects your brand's personality."
   },
   {
-    question: "Is my data secure?",
-    answer: "Absolutely. We use industry-standard encryption for all data in transit and at rest. We are fully compliant with PCI standards for payment processing, ensuring your and your customers' data is always protected."
+    question: "How is our customer and sales data protected?",
+    answer: "Data security is paramount. All data is encrypted in transit using TLS 1.3 and at rest with AES-256 encryption. Our infrastructure is PCI DSS compliant, and we never store raw credit card numbers on our servers. All payment processing is handled by certified payment gateways."
   },
   {
-    question: "Do you offer a free trial?",
-    answer: "We don't offer a time-limited free trial, but we do offer a comprehensive live demo where our team can walk you through all the features and answer your specific questions. Our Starter plan is also a great, low-cost way to get started and see if MotionPOS is right for you."
+    question: "What does onboarding and support look like for a new customer?",
+    answer: "Every new customer on our Pro and Enterprise plans receives a dedicated onboarding session to configure their system. Pro plan users get 24/7 email and chat support, while Enterprise users have a dedicated account manager and a direct support line with guaranteed response times."
   },
   {
-    question: "How does the animation selection work?",
-    answer: "The system understands the context of various point-of-sale operations. When an action is performed, like a successful payment or an error, the system selects the most appropriate and engaging animation for the 3D character to perform based on pre-defined logic."
+    question: "How does the system decide which animation to play?",
+    answer: "The system uses a simple but powerful rules engine. You can define triggers based on transaction types (sale, refund, void), payment status (success, failure), or even specific product SKUs. For example, a 'confirm' animation plays on a successful sale, while an 'error' animation plays on a failed payment. It’s all configurable to your needs."
   }
 ];
 
@@ -35,9 +35,9 @@ export default function FaqSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">FAQ</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Frequently Asked Questions</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Your Questions, Answered</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Have questions? We've got answers. If you can't find what you're looking for, feel free to contact us.
+              We've compiled answers to the most common questions we receive. If you don't find what you're looking for, please don't hesitate to reach out to our team directly.
             </p>
           </div>
         </div>

@@ -70,7 +70,7 @@ export default function Header() {
 
         <div className="hidden md:flex items-center gap-4">
             <Button asChild>
-                <Link href="#contact">Get Started</Link>
+                <Link href="#pricing">Get Started</Link>
             </Button>
         </div>
       </div>

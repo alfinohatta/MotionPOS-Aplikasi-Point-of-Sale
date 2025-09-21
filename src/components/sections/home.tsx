@@ -3,14 +3,12 @@
 import { useState } from 'react';
 import CharacterViewer from '@/components/3d/character-viewer';
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function HomeSection() {
   const [animation, setAnimation] = useState('idle');
-  const [isLoading, setIsLoading] = useState<string | null>(null);
-  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   return (
     <section id="home" className="w-full pt-12 md:pt-24 lg:pt-32 border-b">
@@ -19,18 +17,18 @@ export default function HomeSection() {
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline text-balance">
-                The Future of Retail is in Motion
+                Give Your Point-of-Sale a Personality
               </h1>
               <p className="max-w-[600px] text-muted-foreground md:text-xl text-balance">
-                MotionPOS brings your point-of-sale to life with dynamic 3D characters that react to every transaction, creating a more engaging experience for your staff and customers.
+                MotionPOS transforms the standard, impersonal transaction into a delightful, memorable moment. Our system uses a dynamic 3D character that reacts to sales, refunds, and customer interactions, creating a more engaging experience for everyone.
               </p>
             </div>
              <div className="flex flex-col sm:flex-row gap-4 mt-4">
               <Button size="lg" asChild>
-                <Link href="#pricing">See Pricing</Link>
+                <Link href="#pricing">Explore Our Plans</Link>
               </Button>
               <Button size="lg" variant="outline" asChild>
-                <Link href="#contact">Request a Demo</Link>
+                <Link href="#contact">Book a Live Demo</Link>
               </Button>
             </div>
           </div>

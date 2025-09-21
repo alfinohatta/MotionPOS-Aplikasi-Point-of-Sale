@@ -3,22 +3,22 @@ import { Users } from 'lucide-react';
 
 const testimonials = [
   {
-    id: 'testimonial_avatar_1',
+    id: 'testimonial_1',
     name: "Sarah L.",
-    role: "Boutique Owner",
-    quote: "MotionPOS has been a game-changer. The checkout process is so much more fun for our staff, and customers love the interactive character. It's the little details that make a big difference!"
+    role: "Owner, 'The Gilded Petal' Boutique",
+    quote: "MotionPOS has fundamentally changed our checkout experience. It's no longer a chore, but a conversation starter. Customers genuinely smile at the character's reactions. It’s a small detail that has had a huge impact on our store's atmosphere."
   },
   {
-    id: 'testimonial_avatar_2',
+    id: 'testimonial_2',
     name: "Marco R.",
-    role: "Cafe Manager",
-    quote: "We've seen a noticeable increase in speed and efficiency since switching. The interface is incredibly intuitive, and the character animations are a surprisingly effective mood-booster during busy shifts."
+    role: "Manager, 'Daily Grind' Coffee",
+    quote: "During the morning rush, speed and morale are everything. The system is incredibly fast, and the character animations are a surprisingly effective mood-booster for both my staff and the customers waiting in line. We've seen a clear uptick in efficiency."
   },
   {
-    id: 'testimonial_avatar_3',
+    id: 'testimonial_3',
     name: "Jordan T.",
-    role: "Startup CEO",
-    quote: "As a tech company, we appreciate innovation. MotionPOS delivers. It's powerful, sleek, and the AI-driven animations are genuinely impressive. It feels like the future of retail tech."
+    role: "CEO, 'Innovate & Co' Pop-up Shop",
+    quote: "As a tech-forward brand, our tools need to reflect our identity. MotionPOS is sleek, modern, and the animated interactions are genuinely impressive without being distracting. It feels like we're using technology from the future, and our clients notice."
   }
 ];
 
@@ -29,9 +29,9 @@ export default function TestimonialsSection() {
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Testimonials</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">Loved by Businesses Everywhere</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl font-headline">From Our Partners in Retail</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Don't just take our word for it. Here's what our customers have to say about their experience with MotionPOS.
+              We're proud to partner with businesses of all sizes. But don't just take our word for it—here’s what our clients have to say about their experience with MotionPOS.
             </p>
           </div>
         </div>
