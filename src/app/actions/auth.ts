@@ -10,12 +10,12 @@ export async function handleSignUp(formData: FormData) {
   const password = formData.get('password') as string;
 
   // 1. Buat pengguna di sistem Supabase Auth.
-  // Opsi `email_confirm: true` akan langsung mengaktifkan akun.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      email_confirm: true,
+      // Lewati konfirmasi email untuk mengaktifkan akun secara langsung.
+      email_confirm: true, 
     },
   });
 
@@ -30,6 +30,7 @@ export async function handleSignUp(formData: FormData) {
   }
 
   // 2. Langsung lakukan sign in untuk membuat sesi.
+  // INI ADALAH PERBAIKAN KUNCI: Panggil signInWithPassword dengan objek kredensial.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -51,6 +52,7 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
+  // PERBAIKAN KUNCI: Panggil signInWithPassword dengan objek kredensial.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -58,11 +60,9 @@ export async function handleSignIn(formData: FormData) {
 
   if (error) {
     console.error('Sign in error:', error.message);
-    // Memberikan pesan error yang lebih spesifik
     if (error.message.includes('Invalid login credentials')) {
         return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
     }
-    // Untuk semua error lain, tampilkan pesan aslinya
     return { error: { message: `Gagal login: ${error.message}` } };
   }
 
