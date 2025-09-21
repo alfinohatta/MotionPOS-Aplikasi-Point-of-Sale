@@ -8,13 +8,23 @@ export async function handleSignUp(formData: FormData) {
   const supabase = createClient();
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
-  const fullName = formData.get('fullName') as string; // Ambil full_name
-  const role = formData.get('role') as string; // Ambil role
+  const fullName = formData.get('fullName') as string;
+  const role = formData.get('role') as string;
 
-  // 1. Buat pengguna di sistem Supabase Auth. Ini adalah sumber kebenaran untuk autentikasi.
+  // 1. Buat pengguna di sistem Supabase Auth. 
+  // Opsi `email_confirm: true` secara efektif melewati kebutuhan untuk verifikasi email,
+  // sehingga pengguna bisa langsung login. Ini sangat berguna untuk pengembangan.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
+    options: {
+      data: {
+        full_name: fullName,
+        role: role,
+      },
+      // This is the key fix: It marks the email as confirmed, so we can sign in immediately.
+      email_confirm: true,
+    }
   });
 
   if (authError || !authData.user) {
@@ -28,24 +38,24 @@ export async function handleSignUp(formData: FormData) {
   }
   
   // 2. Simpan informasi profil tambahan ke tabel public.users kustom Anda.
-  // Kolom 'user_id' akan otomatis terisi oleh database.
-  // Kita tidak menyimpan password_hash karena autentikasi ditangani oleh Supabase.
   const { error: profileError } = await supabase
     .from('users')
     .insert([
-      { full_name: fullName, email: email, role: role }
+      { full_name: fullName, email: email, role: role, user_id: authData.user.id }
     ]);
 
   if (profileError) {
       console.error('Error creating user profile:', profileError.message);
-      // Meskipun profil gagal dibuat, pengguna sudah terdaftar di Auth.
+      // Walaupun profil gagal dibuat, pengguna sudah terdaftar di Auth.
       // Kita bisa mencoba menghapusnya atau membiarkannya untuk diperbaiki manual.
       // Untuk sekarang, kita kembalikan error.
+      // Kita juga harus menghapus pengguna auth yang baru dibuat untuk konsistensi.
+      await supabase.auth.admin.deleteUser(authData.user.id);
       return { error: { message: 'Gagal menyimpan profil pengguna: ' + profileError.message }};
   }
 
-
   // 3. Langsung lakukan sign in untuk membuat sesi.
+  // Ini seharusnya berhasil sekarang karena email sudah dianggap terkonfirmasi.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -67,8 +77,6 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // Gunakan Supabase Auth untuk memverifikasi kredensial.
-  // Ini aman dan merupakan cara standar.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -76,11 +84,9 @@ export async function handleSignIn(formData: FormData) {
 
   if (error) {
     console.error('Sign in error:', error.message);
-    // Memberikan pesan error yang lebih umum untuk keamanan.
     return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
   }
 
-  // Jika berhasil, revalidasi path dan arahkan ke dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }

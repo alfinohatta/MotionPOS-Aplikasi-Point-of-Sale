@@ -5,8 +5,6 @@ export const createClient = () => {
   const cookieStore = cookies()
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  // Use the public ANON key for server-side operations as well to avoid permission issues
-  // when the service role key is not configured or necessary for the required operations.
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!supabaseUrl || !supabaseAnonKey) {
