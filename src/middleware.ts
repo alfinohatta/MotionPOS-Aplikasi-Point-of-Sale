@@ -1,29 +1,9 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/middleware';
 
 export async function middleware(request: NextRequest) {
-  const { supabase, response } = createClient(request);
-  const {
-    data: { session },
-  } = await supabase.auth.getSession();
-
-  const { pathname } = request.nextUrl;
-
-  const protectedRoutes = ['/dashboard'];
-  const authRoutes = ['/login', '/signup'];
-
-  const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
-  const isAuthRoute = authRoutes.includes(pathname);
-
-  if (!session && isProtectedRoute) {
-    return NextResponse.redirect(new URL('/login', request.url));
-  }
-
-  if (session && isAuthRoute) {
-    return NextResponse.redirect(new URL('/dashboard', request.url));
-  }
-
-  return response;
+  // Logika middleware dinonaktifkan untuk sementara agar login dummy berfungsi.
+  // Ini memungkinkan akses ke semua rute tanpa memerlukan sesi Supabase.
+  return NextResponse.next();
 }
 
 export const config = {

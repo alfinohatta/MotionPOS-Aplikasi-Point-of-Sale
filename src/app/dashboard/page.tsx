@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,9 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
 import { Trash2 } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { createClient } from '@/lib/supabase';
 import { useRouter } from 'next/navigation';
-import type { User } from '@supabase/supabase-js';
 
 
 interface CartItem {
@@ -25,22 +23,8 @@ export default function POSPage() {
   const [itemName, setItemName] = useState('');
   const [itemPrice, setItemPrice] = useState('');
   const [itemQuantity, setItemQuantity] = useState('1');
-  const [user, setUser] = useState<User | null>(null);
-  const supabase = createClient();
   const router = useRouter();
 
-
-  useEffect(() => {
-    const getUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) {
-        router.push('/login');
-      } else {
-        setUser(user);
-      }
-    };
-    getUser();
-  }, [router, supabase.auth]);
 
   const subtotal = useMemo(() => {
     return cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
@@ -75,7 +59,7 @@ export default function POSPage() {
   };
   
   const handleSignOut = async () => {
-    await supabase.auth.signOut();
+    // In dummy mode, just redirect to home
     router.push('/');
   };
 
@@ -83,16 +67,12 @@ export default function POSPage() {
     return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(amount);
   };
 
-  if (!user) {
-    return <div>Loading...</div>
-  }
-
   return (
     <div className="container mx-auto p-4 lg:p-8">
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold">POS Dashboard</h1>
         <div className="flex items-center gap-4">
-          <p>Welcome, {user.email}</p>
+          <p>Welcome, test@test.com</p>
           <Button onClick={handleSignOut} variant="outline">Sign Out</Button>
         </div>
       </div>
