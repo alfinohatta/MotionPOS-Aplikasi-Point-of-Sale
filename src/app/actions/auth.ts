@@ -9,12 +9,12 @@ export async function handleSignUp(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // 1. Buat pengguna di sistem Supabase Auth.
+  // 1. Create the user in Supabase Auth.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
     options: {
-      // Lewati konfirmasi email untuk mengaktifkan akun secara langsung.
+      // Bypass email confirmation to activate the account directly.
       email_confirm: true,
     },
   });
@@ -29,7 +29,7 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: errorMessage } };
   }
 
-  // 2. Langsung lakukan sign in untuk membuat sesi.
+  // 2. Immediately sign in to create a session.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -37,11 +37,11 @@ export async function handleSignUp(formData: FormData) {
 
   if (signInError) {
     console.error('Sign in after sign up error:', signInError.message);
-    // Jika sign-in otomatis gagal, arahkan ke halaman login sebagai fallback.
+    // If auto sign-in fails, redirect to login as a fallback.
     redirect('/login?message=Registrasi berhasil. Silakan login.');
   }
 
-  // 3. Revalidasi path dan arahkan ke dashboard.
+  // 3. Revalidate path and redirect to the dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
@@ -51,7 +51,7 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // Panggil signInWithPassword dengan objek kredensial.
+  // Call signInWithPassword with the credentials object.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
