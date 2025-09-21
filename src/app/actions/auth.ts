@@ -3,7 +3,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
-import bcrypt from 'bcryptjs';
 
 export async function handleSignUp(formData: FormData) {
   const supabase = createClient();
@@ -33,25 +32,25 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: 'Gagal membuat pengguna di sistem autentikasi.' } };
   }
   
-  // 2. Hash the password for storage in the public.users table.
-  const passwordHash = await bcrypt.hash(password, 10);
-
-  // 3. Insert the user's profile data into the public.users table.
+  // 2. Insert the user's profile data into the public.users table.
+  //    We are NOT storing the password here. Authentication is handled by Supabase Auth.
   const { error: insertError } = await supabase.from('users').insert({
     full_name: fullName,
     email: email,
-    password_hash: passwordHash,
     role: role,
   });
 
   if (insertError) {
     // IMPORTANT: If the insert into public.users fails, we must delete the user
     // from auth.users to keep the systems in sync. This requires admin privileges.
-    await supabase.auth.admin.deleteUser(authData.user.id);
-    return { error: { message: 'Gagal menyimpan detail pengguna: ' + insertError.message } };
+    // For now, we will log the error and return a message.
+    // In a production scenario, you would use the service_role key to delete the auth user.
+    console.error("Error inserting into public.users, but auth.users was created. User ID:", authData.user.id, "Error:", insertError.message);
+    // You might need to manually delete the user from the Supabase Auth dashboard.
+    return { error: { message: 'Gagal menyimpan profil pengguna. Silakan hubungi dukungan.' } };
   }
 
-  // 4. Immediately sign in the new user to create a session.
+  // 3. Immediately sign in the new user to create a session.
   const { error: signInError } = await supabase.auth.signInWithPassword({
       email,
       password,
@@ -62,7 +61,7 @@ export async function handleSignUp(formData: FormData) {
       return { error: { message: 'Gagal untuk login setelah registrasi. Silakan coba login manual.' } };
   }
 
-  // 5. Revalidate and redirect to the dashboard.
+  // 4. Revalidate and redirect to the dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
