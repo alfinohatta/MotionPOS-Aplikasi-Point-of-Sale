@@ -5,16 +5,18 @@ export const createClient = () => {
   const cookieStore = cookies()
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Use the public ANON key for server-side operations as well to avoid permission issues
+  // when the service role key is not configured or necessary for the required operations.
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (!supabaseUrl || !supabaseServiceKey) {
-    throw new Error('Supabase URL and Service Role Key must be provided in environment variables.');
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error('Supabase URL and Anon Key must be provided in environment variables.');
   }
 
 
   return createServerClient(
     supabaseUrl,
-    supabaseServiceKey,
+    supabaseAnonKey,
     {
       cookies: {
         get(name: string) {
