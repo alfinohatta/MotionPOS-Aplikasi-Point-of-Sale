@@ -11,7 +11,7 @@ export async function handleSignUp(formData: FormData) {
   const password = formData.get('password') as string;
   const fullName = formData.get('fullName') as string;
 
-  // Check if user already exists
+  // Check if user already exists in public.users table
   const { data: existingUser, error: existingUserError } = await supabase
     .from('users')
     .select('email')
@@ -26,9 +26,6 @@ export async function handleSignUp(formData: FormData) {
     console.error('Error checking for existing user:', existingUserError);
     return { error: { message: 'Gagal memeriksa pengguna.' } };
   }
-
-  // Hash the password
-  const passwordHash = await bcrypt.hash(password, 10);
 
   // Use Supabase Auth to create the user for session management
   const { data: authData, error: authError } = await supabase.auth.signUp({
@@ -45,13 +42,16 @@ export async function handleSignUp(formData: FormData) {
     return { error: { message: 'Gagal membuat pengguna di Supabase Auth.' } };
   }
   
+  // Hash the password for the public.users table
+  const passwordHash = await bcrypt.hash(password, 10);
+
   // Now, insert into the public.users table
   const { error: insertError } = await supabase.from('users').insert({
-    // Note: This custom schema does not link auth.users and public.users by UUID.
-    // This insert is for application-level logic. Session is handled by Supabase Auth.
+    // Using Supabase Auth user ID is not possible as public.users.user_id is an integer.
+    // This insert is for application-level logic.
     full_name: fullName,
     email: email,
-    password_hash: passwordHash, // Storing the hash
+    password_hash: passwordHash,
     role: 'cashier' 
   });
 
@@ -63,6 +63,7 @@ export async function handleSignUp(formData: FormData) {
   }
 
   revalidatePath('/', 'layout');
+  // Don't redirect here, let the user log in after signing up.
   return { error: null };
 }
 
@@ -71,6 +72,7 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
+  // We sign in with Supabase Auth to establish a session
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
