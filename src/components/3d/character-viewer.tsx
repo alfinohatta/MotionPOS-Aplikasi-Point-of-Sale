@@ -14,7 +14,7 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
 
-  const modelUrl = 'https://models.readyplayer.me/66904c63acc413c690558b2d.glb';
+  const modelUrl = 'https://models.readyplayer.me/6596956e628464673903a483.glb';
 
   useEffect(() => {
     if (!mountRef.current) return;
