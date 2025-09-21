@@ -27,17 +27,17 @@ export default function HomeSection() {
   return (
     <section id="home" className="w-full pt-12 md:pt-24 lg:pt-32 border-b">
       <div className="container px-4 md:px-6">
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 xl:gap-16 items-center">
+        <div className="flex flex-col items-center gap-6 text-center">
           <div className="flex flex-col justify-center space-y-4">
             <div className="space-y-4">
               <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none font-headline text-balance">
                 Titik Penjualan Anda, Kini Punya Kepribadian
               </h1>
-              <p className="max-w-[600px] text-muted-foreground md:text-xl text-balance">
+              <p className="max-w-[700px] mx-auto text-muted-foreground md:text-xl text-balance">
                 MotionPOS mengubah transaksi dingin dan standar menjadi momen interaktif yang menyenangkan. Sistem kami menggunakan karakter 3D dinamis yang merespons penjualan, pengembalian, dan interaksi pelanggan secara real-time, menciptakan pengalaman yang lebih manusiawi dan menarik bagi semua orang.
               </p>
             </div>
-             <div className="flex flex-col sm:flex-row gap-4 mt-4">
+             <div className="flex flex-col sm:flex-row gap-4 mt-4 justify-center">
               <Button size="lg" asChild>
                 <Link href="#pricing">Jelajahi Paket Kami</Link>
               </Button>
@@ -45,7 +45,16 @@ export default function HomeSection() {
                 <Link href="#contact">Pesan Demo Langsung</Link>
               </Button>
             </div>
-            <div className="flex flex-wrap gap-2 mt-4">
+          </div>
+          <div className="relative w-full max-w-md min-h-[300px] h-[50vh]">
+            <CharacterViewer animationName={animation} />
+            {isLoading && (
+              <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-sm rounded-lg">
+                <Loader2 className="h-10 w-10 animate-spin text-primary" />
+              </div>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2 justify-center">
               <Button variant="outline" size="sm" onClick={() => handleAnimationTrigger('Pembayaran berhasil diterima dari pelanggan.')} disabled={isLoading}>
                 Pembayaran Diterima
               </Button>
@@ -59,15 +68,6 @@ export default function HomeSection() {
                 Konfirmasi
               </Button>
             </div>
-          </div>
-          <div className="relative w-full min-h-[300px] h-[60vh] lg:h-[70vh]">
-            <CharacterViewer animationName={animation} />
-            {isLoading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-sm rounded-lg">
-                <Loader2 className="h-10 w-10 animate-spin text-primary" />
-              </div>
-            )}
-          </div>
         </div>
       </div>
     </section>
