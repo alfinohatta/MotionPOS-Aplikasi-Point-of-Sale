@@ -26,13 +26,15 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
     sceneRef.current = scene;
 
     const camera = new THREE.PerspectiveCamera(50, currentMount.clientWidth / currentMount.clientHeight, 0.1, 1000);
-    camera.position.set(0, 1.5, 3);
+    camera.position.set(0, 1.5, 3.5);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     currentMount.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
@@ -42,12 +44,15 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
     controls.enableRotate = false;
     controls.target.set(0, 1, 0);
     controls.update();
-
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
-    scene.add(ambientLight);
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 2);
-    directionalLight.position.set(2, 5, 3);
+    
+    scene.add(new THREE.HemisphereLight(0xffffbb, 0x080820, 1.5));
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
+    directionalLight.position.set(1, 4, 3);
     directionalLight.castShadow = true;
+    directionalLight.shadow.mapSize.width = 2048;
+    directionalLight.shadow.mapSize.height = 2048;
+    directionalLight.shadow.camera.near = 0.5;
+    directionalLight.shadow.camera.far = 50;
     scene.add(directionalLight);
     
     let mixer: THREE.AnimationMixer | null = null;
@@ -60,6 +65,14 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
       const model = gltf.scene;
       model.scale.set(1.2, 1.2, 1.2);
       model.position.y = -1;
+      
+      model.traverse(function (object) {
+        if (object instanceof THREE.Mesh) {
+          object.castShadow = true;
+          object.receiveShadow = true;
+        }
+      });
+
       scene.add(model);
       
       mixer = new THREE.AnimationMixer(model);
@@ -74,6 +87,16 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
         activeAction.play();
       }
     });
+    
+    const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(10, 10),
+        new THREE.ShadowMaterial({ opacity: 0.2 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -1;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
 
     const clock = new THREE.Clock();
     const animate = () => {
@@ -128,7 +151,7 @@ const CharacterViewer: React.FC<CharacterViewerProps> = ({ animationName }) => {
     (currentMount as any).switchAnimation = (name: string) => fadeToAction(name, 0.5);
 
     if (animationName) {
-        setTimeout(() => fadeToAction(animationName, 0.5), 1000); // initial anim
+        setTimeout(() => fadeToAction(animationName, 0.5), 1000);
     }
 
     return () => {
