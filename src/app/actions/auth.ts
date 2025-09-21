@@ -8,9 +8,10 @@ export async function handleSignUp(formData: FormData) {
   const supabase = createClient();
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
+  const fullName = formData.get('fullName') as string; // Ambil full_name
+  const role = formData.get('role') as string; // Ambil role
 
-  // 1. Create the user in Supabase Auth ONLY.
-  // We are no longer interacting with the incompatible `public.users` table.
+  // 1. Buat pengguna di sistem Supabase Auth. Ini adalah sumber kebenaran untuk autentikasi.
   const { data: authData, error: authError } = await supabase.auth.signUp({
     email,
     password,
@@ -25,8 +26,26 @@ export async function handleSignUp(formData: FormData) {
       : 'Gagal mendaftarkan pengguna: ' + (authError?.message || 'Terjadi kesalahan tidak dikenal.');
     return { error: { message: errorMessage } };
   }
+  
+  // 2. Simpan informasi profil tambahan ke tabel public.users kustom Anda.
+  // Kolom 'user_id' akan otomatis terisi oleh database.
+  // Kita tidak menyimpan password_hash karena autentikasi ditangani oleh Supabase.
+  const { error: profileError } = await supabase
+    .from('users')
+    .insert([
+      { full_name: fullName, email: email, role: role }
+    ]);
 
-  // 2. Immediately sign in the new user to create a session.
+  if (profileError) {
+      console.error('Error creating user profile:', profileError.message);
+      // Meskipun profil gagal dibuat, pengguna sudah terdaftar di Auth.
+      // Kita bisa mencoba menghapusnya atau membiarkannya untuk diperbaiki manual.
+      // Untuk sekarang, kita kembalikan error.
+      return { error: { message: 'Gagal menyimpan profil pengguna: ' + profileError.message }};
+  }
+
+
+  // 3. Langsung lakukan sign in untuk membuat sesi.
   const { error: signInError } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -34,11 +53,11 @@ export async function handleSignUp(formData: FormData) {
 
   if (signInError) {
     console.error('Sign in after sign up error:', signInError.message);
-    // Redirect to login as a fallback if immediate sign-in fails
+    // Jika sign-in otomatis gagal, arahkan ke halaman login sebagai fallback.
     redirect('/login?message=Registrasi berhasil. Silakan login.');
   }
 
-  // 3. Revalidate and redirect to the dashboard.
+  // 4. Revalidasi path dan arahkan ke dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
@@ -48,8 +67,8 @@ export async function handleSignIn(formData: FormData) {
   const email = formData.get('email') as string;
   const password = formData.get('password') as string;
 
-  // Use the standard Supabase sign-in.
-  // It securely handles password verification against the auth.users table.
+  // Gunakan Supabase Auth untuk memverifikasi kredensial.
+  // Ini aman dan merupakan cara standar.
   const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
@@ -57,10 +76,11 @@ export async function handleSignIn(formData: FormData) {
 
   if (error) {
     console.error('Sign in error:', error.message);
-    // Provide a generic, secure error message to the user.
+    // Memberikan pesan error yang lebih umum untuk keamanan.
     return { error: { message: 'Email atau password yang Anda masukkan salah.' } };
   }
 
+  // Jika berhasil, revalidasi path dan arahkan ke dashboard.
   revalidatePath('/', 'layout');
   redirect('/dashboard');
 }
