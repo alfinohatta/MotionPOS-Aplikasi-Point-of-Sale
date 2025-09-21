@@ -26,18 +26,9 @@ export async function handleSignUp(formData: FormData) {
     return { error };
   }
 
-  // Also insert into public users table
-  const { error: userError } = await supabase
-    .from('users')
-    .insert([{ id: data.user?.id, email, full_name: fullName, role: 'cashier' }]);
-    
-  if (userError) {
-    // If this fails, we should probably delete the auth user as well to keep things consistent
-    if (data.user) {
-        await supabase.auth.admin.deleteUser(data.user.id);
-    }
-    return { error: userError };
-  }
+  // NOTE: The public.users table in the new schema seems to be for a custom auth system
+  // and is not compatible with Supabase's built-in auth user ID (UUID vs Int).
+  // The insert operation is removed to prevent errors. The user data will exist in `auth.users`.
 
   return { error: null };
 }

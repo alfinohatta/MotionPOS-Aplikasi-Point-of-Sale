@@ -14,7 +14,7 @@ import type { User } from '@supabase/supabase-js';
 
 
 interface CartItem {
-  id: number;
+  id: number; // Corresponds to product_id
   name: string;
   price: number;
   quantity: number;
@@ -57,7 +57,7 @@ export default function POSPage() {
 
     if (itemName && !isNaN(price) && !isNaN(quantity) && quantity > 0) {
       const newItem: CartItem = {
-        id: Date.now(),
+        id: Date.now(), // Using timestamp as a temporary unique ID for the cart item
         name: itemName,
         price,
         quantity,
