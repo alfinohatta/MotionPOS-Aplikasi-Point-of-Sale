@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "team_photo",
+      "description": "A diverse and smiling team of professionals in a modern office.",
+      "imageUrl": "https://picsum.photos/seed/101/800/600",
+      "imageHint": "team office"
+    },
+    {
+      "id": "collection_1",
+      "description": "A sleek, modern POS terminal in a boutique clothing store.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "retail store"
+    },
+    {
+      "id": "collection_2",
+      "description": "A tablet-based POS system being used in a bustling cafe.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "cafe counter"
+    },
+    {
+      "id": "collection_3",
+      "description": "A handheld POS device used for tableside ordering in a restaurant.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "restaurant ordering"
+    },
+    {
+      "id": "collection_4",
+      "description": "A self-service checkout kiosk in a grocery store.",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "self checkout"
+    },
+    {
+      "id": "testimonial_avatar_1",
+      "description": "Headshot of a smiling female boutique owner.",
+      "imageUrl": "https://picsum.photos/seed/106/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "testimonial_avatar_2",
+      "description": "Headshot of a male cafe manager.",
+      "imageUrl": "https://picsum.photos/seed/107/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "testimonial_avatar_3",
+      "description": "Headshot of a non-binary tech startup CEO.",
+      "imageUrl": "https://picsum.photos/seed/108/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "event_image_1",
+      "description": "A conference hall filled with people at a tech expo.",
+      "imageUrl": "https://picsum.photos/seed/109/600/400",
+      "imageHint": "tech conference"
+    },
+    {
+      "id": "event_image_2",
+      "description": "A person giving a presentation on stage.",
+      "imageUrl": "https://picsum.photos/seed/110/600/400",
+      "imageHint": "business presentation"
+    }
+  ]
 }
